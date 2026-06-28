@@ -30,9 +30,10 @@ class SotaAnalyzer:
     5. CrossValidationSkill     – validación cruzada sobre el top-10
     """
 
-    def __init__(self):
+    def __init__(self, model_name=None):
         """Inicializa el analizador SOTA con todos los skills necesarios"""
-        llm_client = LLMClient(generation_config=SOTA_CONFIG)
+        self.model_name = model_name
+        llm_client = LLMClient(model_name=model_name, generation_config=SOTA_CONFIG)
 
         self.thematic_skill = ThematicCoverageSkill(llm_client=llm_client)
         self.query_skill = QueryGenerationSkill(llm_client=llm_client)

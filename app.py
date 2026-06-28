@@ -42,6 +42,26 @@ render_header()
 
 # 5. Configuración de la Auditoría
 st.subheader("Configuración")
+
+selected_model = st.radio(
+    "Modelo de IA / Inferencia:",
+    options=[
+        "qwen2.5", 
+        "llama3.1", 
+        "groq:llama-3.1-8b-instant", 
+        "groq:llama-3.3-70b-versatile",
+        "groq:meta-llama/llama-4-scout-17b-16e-instruct"
+    ],
+    format_func=lambda x: {
+        "qwen2.5": "Ollama: Qwen 2.5 (Local - Recomendado)",
+        "llama3.1": "Ollama: Llama 3.1 8B (Local)",
+        "groq:llama-3.1-8b-instant": "Groq: Llama 3.1 8B Instant (Nube - Rápido)",
+        "groq:llama-3.3-70b-versatile": "Groq: Llama 3.3 70B Versatile (Nube - Alta precisión)",
+        "groq:meta-llama/llama-4-scout-17b-16e-instruct": "Groq: Llama 4 Scout 17B (Nube - Última generación)"
+    }.get(x, x)
+)
+
+
 criteria_mode = st.radio(
     "Selecciona el modo de evaluación:",
     options=["neurips", "free"],
@@ -65,37 +85,56 @@ if criteria_mode == "free":
 
 st.markdown("---")
 # Carga de Documento Principal
-uploaded_file = st.file_uploader(
-    "Sube el artículo científico a auditar (PDF, TXT o Markdown)", 
-    type=["pdf", "txt", "md"]
+uploaded_files = st.file_uploader(
+    "Sube el/los artículos científicos a auditar (PDF, TXT o Markdown)", 
+    type=["pdf", "txt", "md"],
+    accept_multiple_files=True
 )
 
-# Solo ejecutar si tenemos el paper y, si es modo free, también los criterios
-can_run = uploaded_file is not None and (criteria_mode == "neurips" or (criteria_mode == "free" and criteria_text))
+# Solo ejecutar si tenemos papers y, si es modo free, también los criterios
+can_run = uploaded_files and len(uploaded_files) > 0 and (criteria_mode == "neurips" or (criteria_mode == "free" and criteria_text))
 
 if can_run:
-    current_file_hash = f"{uploaded_file.name}_{criteria_mode}"
-    if criteria_mode == "free" and criteria_file:
-        current_file_hash += f"_{criteria_file.name}"
-        
-    if st.session_state.get('last_file_hash') != current_file_hash:
-        st.session_state.resultado = None
-        st.session_state.last_file_hash = current_file_hash
+    if 'completed_audits' not in st.session_state:
+        st.session_state.completed_audits = set()
 
-    md_text = extract_text_from_file(uploaded_file)
-    
-    # Iniciar auditoría automáticamente si no hay resultados y no está en progreso
-    if md_text and not st.session_state.get('resultado') and not st.session_state.get('audit_in_progress'):
-        st.session_state.audit_in_progress = True
-        run_audit(md_text, criteria_mode, criteria_text)
-        st.session_state.audit_in_progress = False
-        st.rerun()
-    else:
-        if st.button("🔄 Nueva Auditoría / Forzar Recálculo"):
+    any_new_processed = False
+
+    for uploaded_file in uploaded_files:
+        current_file_hash = f"{uploaded_file.name}_{criteria_mode}_{selected_model}"
+        if criteria_mode == "free" and criteria_file:
+            current_file_hash += f"_{criteria_file.name}"
+            
+        if current_file_hash not in st.session_state.completed_audits:
+            st.markdown(f"### 🔄 Procesando: {uploaded_file.name}")
+            
+            # Preparar session_state para este archivo
+            st.session_state.archivo_actual = uploaded_file.name
+            st.session_state.uploaded_file_obj = uploaded_file
             st.session_state.resultado = None
-            st.rerun()
+            
+            from frontend.components.file_uploader import extract_text_from_file_generic
+            md_text = extract_text_from_file_generic(uploaded_file)
+            st.session_state.md_text = md_text
 
-    # Resultados y herramientas adicionales
+            if md_text:
+                st.session_state.audit_in_progress = True
+                run_audit(md_text, criteria_mode, criteria_text, selected_model)
+                st.session_state.audit_in_progress = False
+                
+                st.session_state.completed_audits.add(current_file_hash)
+                any_new_processed = True
+                
+    if any_new_processed:
+        st.success("✅ Todos los documentos nuevos han sido procesados y guardados en tu escritorio.")
+
+    # Permitir forzar recálculo del documento actual (tomamos el último como referencia para la UI)
+    if st.button("🔄 Nueva Auditoría / Forzar Recálculo (borrar caché)"):
+        st.session_state.completed_audits.clear()
+        st.session_state.resultado = None
+        st.rerun()
+
+    # Resultados y herramientas adicionales (se mostrará el del último archivo procesado)
     resultado = st.session_state.get('resultado')
     md_text = st.session_state.get('md_text')
     
@@ -104,7 +143,8 @@ if can_run:
             error_msg = resultado.get("error") or resultado.get("evaluation_error")
             st.error(f"❌ Error: {error_msg}")
         elif resultado.get("claims") or resultado.get("limitations") or len(resultado) > 5:
-            puntuacion = render_audit_results(resultado, uploaded_file)
+            last_uploaded_file = st.session_state.get('uploaded_file_obj')
+            puntuacion = render_audit_results(resultado, last_uploaded_file)
             render_sota_analysis(md_text)
             
             st.markdown("---")
@@ -112,14 +152,15 @@ if can_run:
             col_md, col_pdf = st.columns(2)
             
             with col_md:
-                reporte_md = generate_report(resultado, uploaded_file, puntuacion)
+                reporte_md = generate_report(resultado, last_uploaded_file, puntuacion)
                 from backend.common.config import VERIFICATION_MODEL_NAME
                 import os
-                base_filename = os.path.splitext(uploaded_file.name)[0]
+                model_for_filename = selected_model if 'selected_model' in locals() else VERIFICATION_MODEL_NAME
+                base_filename = os.path.splitext(last_uploaded_file.name)[0]
                 st.download_button(
                     label="📥 Descargar Informe Markdown (.md)",
                     data=reporte_md,
-                    file_name=f"auditoria_{VERIFICATION_MODEL_NAME}_{base_filename}.md",
+                    file_name=f"auditoria_{model_for_filename}_{base_filename}.md",
                     mime="text/markdown",
                     use_container_width=True
                 )
@@ -127,14 +168,15 @@ if can_run:
             with col_pdf:
                 with st.spinner("Compilando PDF..."):
                     try:
-                        reporte_pdf = generate_pdf_report(resultado, uploaded_file, puntuacion)
+                        reporte_pdf = generate_pdf_report(resultado, last_uploaded_file, puntuacion)
                         from backend.common.config import VERIFICATION_MODEL_NAME
                         import os
-                        base_filename = os.path.splitext(uploaded_file.name)[0]
+                        model_for_filename = selected_model if 'selected_model' in locals() else VERIFICATION_MODEL_NAME
+                        base_filename = os.path.splitext(last_uploaded_file.name)[0]
                         st.download_button(
                             label="📥 Descargar Informe PDF (.pdf)",
                             data=reporte_pdf,
-                            file_name=f"auditoria_{VERIFICATION_MODEL_NAME}_{base_filename}.pdf",
+                            file_name=f"auditoria_{model_for_filename}_{base_filename}.pdf",
                             mime="application/pdf",
                             use_container_width=True
                         )

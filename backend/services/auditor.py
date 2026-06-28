@@ -26,8 +26,9 @@ logger = get_logger(__name__)
 class PaperAuditor:
     """Auditor de reproducibilidad en papers científicos usando arquitectura de skills"""
     
-    def __init__(self):
+    def __init__(self, model_name=None):
         """Inicializa el auditor con configuración determinista y skills especializados"""
+        self.model_name = model_name
         self._setup_skills()
         
         # Definición del pipeline de auditoría para ejecución secuencial
@@ -74,11 +75,15 @@ class PaperAuditor:
 
     def _setup_skills(self):
         """Centraliza la creación de clientes LLM y skills especializados."""
+        # Use custom model if provided, else use defaults from config
+        ext_model = self.model_name if self.model_name else EXTRACTION_MODEL_NAME
+        eval_model = self.model_name if self.model_name else EVALUATION_MODEL_NAME
+        
         # Clientes LLM
-        self.extraction_llm = LLMClient(model_name=EXTRACTION_MODEL_NAME, generation_config=AUDIT_CONFIG)
-        self.section_mapping_llm = LLMClient(model_name=EXTRACTION_MODEL_NAME, generation_config=AUDIT_CONFIG)
-        self.evaluation_llm = LLMClient(model_name=EVALUATION_MODEL_NAME, generation_config=EVALUATION_CONFIG)
-        self.criteria_extraction_llm = LLMClient(model_name=EXTRACTION_MODEL_NAME, generation_config=AUDIT_CONFIG)
+        self.extraction_llm = LLMClient(model_name=ext_model, generation_config=AUDIT_CONFIG)
+        self.section_mapping_llm = LLMClient(model_name=ext_model, generation_config=AUDIT_CONFIG)
+        self.evaluation_llm = LLMClient(model_name=eval_model, generation_config=EVALUATION_CONFIG)
+        self.criteria_extraction_llm = LLMClient(model_name=ext_model, generation_config=AUDIT_CONFIG)
         
         # Skills
         self.criteria_extraction_skill = CriteriaExtractionSkill(llm_client=self.criteria_extraction_llm)
@@ -158,7 +163,8 @@ class PaperAuditor:
         Analiza el paper ejecutando el pipeline de skills definido.
         """
         caracteres = len(paper_text)
-        self._log_status(f"🚀 Iniciando auditoría con skills. Tamaño: {caracteres} caracteres. Modo: {criteria_mode}", phase_index=0, status_callback=status_callback)
+        model_display = self.model_name if self.model_name else "qwen2.5 (defecto)"
+        self._log_status(f"🚀 Iniciando auditoría con skills ({model_display}). Tamaño: {caracteres} caracteres. Modo: {criteria_mode}", phase_index=0, status_callback=status_callback)
         start_time = time.time()
         
         try:

@@ -979,7 +979,7 @@
                             <td>Subtemas identificados, áreas y año.</td>
                             <td>Conversión de los subtemas a estrategias de búsqueda (2 consultas amplias, 1
                                 ultra-específica en inglés) optimizadas para el motor académico.</td>
-                            <td>3 a 5 consultas (queries) en inglés.</td>
+                            <td>3 consultas (queries) en inglés.</td>
                         </tr>
                         <tr>
                             <td>
@@ -1064,7 +1064,7 @@
                                 <span class="tfg-h-step-io-title">IN</span>
                                 <span class="tfg-h-step-io-content">Subtemas & Año</span>
                                 <span class="tfg-h-step-io-title">OUT</span>
-                                <span class="tfg-h-step-io-content">3-5 consultas</span>
+                                <span class="tfg-h-step-io-content">3 consultas</span>
                             </div>
                         </div>
                     </div>
@@ -1183,7 +1183,7 @@
                         </div>
                         <div class="tfg-step-io">
                             <span class="tfg-io-title">Salidas (Outputs)</span>
-                            <span class="tfg-io-content">Lista de 3 a 5 consultas de búsqueda optimizadas en
+                            <span class="tfg-io-content">Lista de 3 consultas de búsqueda optimizadas en
                                 inglés.</span>
                         </div>
                         <div class="tfg-step-desc">
@@ -1656,7 +1656,7 @@
             phase2: {
                 title: "Fase 2: Generación de Queries (QueryGenerationSkill)",
                 description: "Conversión de temas a términos de búsqueda técnicos",
-                summary: "Utilizando los subtemas y áreas técnicas extraídos en la Fase 1, el LLM genera de 3 a 5 búsquedas especializadas en inglés (queries). El prompt le instruye a formular dos búsquedas amplias (generales) y una específica sobre el subtema más relevante. Se priorizan términos estándar y consolidados del dominio para asegurar un alto índice de recuperación en la API académica.",
+                summary: "Utilizando los subtemas y áreas técnicas extraídos en la Fase 1, el LLM genera exactamente 3 búsquedas especializadas en inglés (queries). El prompt le instruye a formular dos búsquedas amplias (generales) y una específica sobre el subtema más relevante. Se priorizan términos estándar y consolidados del dominio para asegurar un alto índice de recuperación en la API académica.",
                 inputs: [
                     { key: "thematic_data", type: "JSON" },
                     { key: "paper_text", type: "string (fragmento)" }

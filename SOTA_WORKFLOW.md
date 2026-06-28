@@ -111,7 +111,7 @@ Convierte el contexto técnico en una estrategia de búsqueda efectiva.
     - `thematic_data` (JSON de la Fase 1).
     - `paper_text` (Snippet para contexto).
     - `2. query_generation.md` (Plantilla para generación de queries).
-- **Proceso**: Genera entre 3 y 5 queries de búsqueda en inglés, optimizadas para la API de Semantic Scholar, utilizando terminología técnica avanzada.
+- **Proceso**: Genera exactamente 3 queries de búsqueda en inglés, optimizadas para la API de Semantic Scholar, utilizando terminología técnica avanzada.
 - **Outputs**: `search_queries` (Lista de strings).
 - **Modelo**: `Gemini 3.1 Flash Lite`.
 

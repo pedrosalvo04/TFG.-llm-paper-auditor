@@ -101,25 +101,52 @@ class InformationExtractionSkill(BaseSkill):
             context['paper_sections'] = paper_sections_dict
 
             
+            # Determinar el límite de caracteres por chunk según el modelo
+            max_chunk_chars = 25000
+            delay_between_requests = 2
+            max_fragments = 4 # Por defecto intentamos mantener en 4
+            
+            if self.llm_client and self.llm_client.provider == "groq":
+                if "8b" in self.llm_client.model_name.lower():
+                    # 11000 caracteres (~3500 tokens). Groq suma Input + Output = Total. Si Total > 6000, crashea.
+                    max_chunk_chars = 11000 
+                    delay_between_requests = 2 # Dejamos que el llm_client maneje los rate limits con sus retries
+                    max_fragments = 10 # Permitir más fragmentos para no crear chunks gigantes
+                elif "70b" in self.llm_client.model_name.lower():
+                    max_chunk_chars = 18000 # Reducido para evitar límite de 12000 TPM (~6000 tokens por petición)
+                    delay_between_requests = 12 # Dar un poco más de margen
+                    max_fragments = 8
+            else:
+                # Para modelos locales (Ollama), forzamos exactamente un máximo de 4 fases Map
+                # Ponemos un límite de caracteres inalcanzable para que no se corten los trozos extra
+                max_chunk_chars = 1000000
+                delay_between_requests = 0
+                max_fragments = 4
+                    
             if len(sections) > 1:
                 total_chars = sum(len(s) for s in sections)
-                target = total_chars / 4
+                # Intentamos dividir en 4 partes, pero si eso excede nuestro max_chunk_chars, usamos max_chunk_chars
+                target = min(total_chars / 4, max_chunk_chars)
                 fragments = []
                 current_fragment = ""
                 
                 for section in sections:
-                    # Si añadir la siguiente sección supera el objetivo y aún no tenemos 3 fragmentos
-                    if len(current_fragment) + len(section) > target and len(fragments) < 3:
+                    if len(current_fragment) + len(section) > target and len(fragments) < (max_fragments - 1):
                         if current_fragment:
                             fragments.append(current_fragment)
                             current_fragment = section
                         else:
-                            # Caso borde: una sola sección es gigante
-                            fragments.append(section)
+                            # Caso borde: una sola sección es más grande que el target
+                            fragments.append(section[:max_chunk_chars]) # Truncar si es absolutamente necesario
                             current_fragment = ""
                     else:
                         if current_fragment:
-                            current_fragment += "\n\n" + section
+                            # Prevenir que el último chunk crezca infinitamente
+                            if len(current_fragment) + len(section) > max_chunk_chars * 1.1:
+                                fragments.append(current_fragment)
+                                current_fragment = section
+                            else:
+                                current_fragment += "\n\n" + section
                         else:
                             current_fragment = section
                             
@@ -130,9 +157,9 @@ class InformationExtractionSkill(BaseSkill):
             else:
                 # Fallback: Chunks más manejables si no hay estructura de secciones clara
                 self.log_execution("⚠️ No se detectaron secciones claras. Usando fallback de segmentación por caracteres.")
-                splitter = RecursiveCharacterTextSplitter(chunk_size=25000, chunk_overlap=2000)
+                splitter = RecursiveCharacterTextSplitter(chunk_size=max_chunk_chars, chunk_overlap=1500)
                 fragments = splitter.split_text(paper_text)
-                fragments = fragments[:4] # Forzar a 4 partes como pide el usuario
+                fragments = fragments[:max_fragments]
                 self.log_execution(f"📄 Paper dividido en {len(fragments)} bloques (fallback).")
             
             map_results = []
@@ -152,9 +179,11 @@ class InformationExtractionSkill(BaseSkill):
                     except Exception as e:
                         self.log_execution(f"⚠️ Error parseando fragmento {i+1}: {str(e)}", level="warning")
                     
-                    # Pequeña pausa para no saturar la cuota RPM
+                    # Pequeña pausa para no saturar la cuota RPM o TPM
                     if i < len(fragments) - 1:
-                        time.sleep(2)
+                        if delay_between_requests > 5:
+                            self.log_execution(f"⏳ Esperando {delay_between_requests}s para respetar límites de API...")
+                        time.sleep(delay_between_requests)
                 except Exception as e:
                     self.log_execution(f"⚠️ Error en fragmento {i+1}: {str(e)}", level="warning")
             
@@ -165,21 +194,40 @@ class InformationExtractionSkill(BaseSkill):
             # 2. Fase REDUCE (Consolidación)
             self.log_execution(f"🧠 [Fase REDUCE] Consolidando {len(map_results)} extracciones con {REDUCE_MODEL_NAME}...")
 
-            reduce_prompt = get_reduce_extraction_prompt(map_results)
+            # OPTIMIZACIÓN DE TOKENS: Podar map_results siempre para evitar exceder los límites de contexto (8k)
+            pruned_map_results = []
+            for m in map_results:
+                pruned = {}
+                for k, v in m.items():
+                    # Eliminar solo las citas que son muy extensas y redundantes
+                    if k in ['quotes']:
+                        continue
+                        
+                    # Mantener el CoT (Chain of Thought), truncando ligeramente solo si es excepcionalmente largo
+                    if k == 'thought_process':
+                        if isinstance(v, str) and len(v) > 3000:
+                            pruned[k] = v[:3000] + "... [TRUNCATED]"
+                        else:
+                            pruned[k] = v
+                        continue
+                        
+                    # Truncar otras cadenas muy largas
+                    if isinstance(v, str) and len(v) > 1000:
+                        pruned[k] = v[:1000] + "... [TRUNCATED]"
+                    elif isinstance(v, list) and len(v) > 5:
+                        pruned[k] = v[:5] # Limitar listas a primeros 5 elementos
+                    else:
+                        pruned[k] = v
+                pruned_map_results.append(pruned)
+            reduce_prompt = get_reduce_extraction_prompt(pruned_map_results)
             
             try:
                 # Usar el método generate para reintentos automáticos
                 response = self.llm_client.generate(reduce_prompt)
                 raw_text = response.text.strip()
             except Exception as e:
-                self.log_execution(f"⚠️ Error en fase REDUCE: {str(e)}. Reintentando...", level="warning")
-                # Fallback manual con configuración JSON si falla el general
-                response = self.llm_client.client.models.generate_content(
-                    model=REDUCE_MODEL_NAME,
-                    contents=reduce_prompt,
-                    config={"response_mime_type": "application/json", "temperature": 0.0}
-                )
-                raw_text = response.text.strip()
+                self.log_execution(f"❌ Error en fase REDUCE: {str(e)}", level="error")
+                return {'extracted_info': {}, 'extraction_error': f"Error in REDUCE: {str(e)}"}
 
             try:
                 extracted_info = self.parse_json_response(raw_text)

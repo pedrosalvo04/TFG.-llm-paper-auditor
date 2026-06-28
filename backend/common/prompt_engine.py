@@ -62,7 +62,8 @@ def get_map_extraction_prompt(fragment_text: str) -> str:
 def get_reduce_extraction_prompt(map_results: list) -> str:
     """Prompt para la fase REDUCE del analisis general."""
     template = load_prompt("auditor", "2. reduce_extraction")
-    return render_prompt(template, map_results=json.dumps(map_results, indent=2))
+    # Generar JSON minificado para ahorrar tokens
+    return render_prompt(template, map_results=json.dumps(map_results, separators=(',', ':')))
 
 def get_extraction_assistance_helps(info: dict) -> dict:
     """

@@ -7,11 +7,12 @@ def extract_text_from_file_generic(uploaded_file):
     """Extrae el texto de un archivo sin afectar el session_state global."""
     if not uploaded_file: return None
     
-    file_content = uploaded_file.getvalue()
-    if not os.path.exists("temp"):
-        os.makedirs("temp")
+    import tempfile
     
-    temp_path = os.path.join("temp", uploaded_file.name)
+    file_content = uploaded_file.getvalue()
+    temp_dir = tempfile.gettempdir()
+    
+    temp_path = os.path.join(temp_dir, uploaded_file.name)
     file_extension = uploaded_file.name.split('.')[-1].lower()
     
     with open(temp_path, "wb") as f:
@@ -52,10 +53,9 @@ def extract_text_from_file(uploaded_file):
         st.session_state.md_text = None
         st.session_state.uploaded_file_obj = uploaded_file # Guardar referencia para reportes
         
-        if not os.path.exists("temp"):
-            os.makedirs("temp")
-        
-        temp_path = os.path.join("temp", uploaded_file.name)
+        import tempfile
+        temp_dir = tempfile.gettempdir()
+        temp_path = os.path.join(temp_dir, uploaded_file.name)
         file_extension = uploaded_file.name.split('.')[-1].lower()
         
         # Guardar archivo
@@ -78,11 +78,20 @@ def extract_text_from_file(uploaded_file):
             
     return st.session_state.get('md_text')
 
-def run_audit(md_text, criteria_mode="neurips", criteria_text=None):
+def run_audit(md_text, criteria_mode="neurips", criteria_text=None, selected_model=None):
     """Ejecuta el proceso de auditoría sobre el texto proporcionado"""
     if not md_text:
         st.error("⚠️ No hay texto para auditar.")
         return None
+
+    # Recreate auditor and sota_analyzer if model changed
+    if selected_model:
+        if getattr(st.session_state.auditor, 'model_name', None) != selected_model:
+            from backend.services.auditor import PaperAuditor
+            st.session_state.auditor = PaperAuditor(model_name=selected_model)
+        if getattr(st.session_state.sota_analyzer, 'model_name', None) != selected_model:
+            from backend.services.sota_analyzer import SotaAnalyzer
+            st.session_state.sota_analyzer = SotaAnalyzer(model_name=selected_model)
 
     # Auditar con logs de progreso
     with st.status("🧠 Analizando el documento...", expanded=True) as status:
@@ -164,13 +173,18 @@ def run_audit(md_text, criteria_mode="neurips", criteria_text=None):
                 
                 # Guardar reporte Markdown
                 base_name = os.path.splitext(st.session_state.archivo_actual)[0]
-                filename_md = f"auditoria_{base_name}.md"
+                
+                from backend.common.config import VERIFICATION_MODEL_NAME
+                model_name_for_file = selected_model if selected_model else getattr(st.session_state.get("auditor", object()), "model_name", VERIFICATION_MODEL_NAME)
+                
+                # Guardar reporte Markdown
+                filename_md = f"auditoria_{model_name_for_file}_{base_name}.md"
                 save_path_md = os.path.join(save_dir, filename_md)
                 with open(save_path_md, "w", encoding="utf-8") as f:
                     f.write(reporte_contenido)
                 
                 # Guardar reporte PDF
-                filename_pdf = f"auditoria_{base_name}.pdf"
+                filename_pdf = f"auditoria_{model_name_for_file}_{base_name}.pdf"
                 save_path_pdf = os.path.join(save_dir, filename_pdf)
                 reporte_pdf = generate_pdf_report(st.session_state.resultado, st.session_state.uploaded_file_obj, health)
                 with open(save_path_pdf, "wb") as f:
