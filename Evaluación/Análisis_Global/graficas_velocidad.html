@@ -266,7 +266,7 @@
             <div class="card-header">
                 <div class="title-group">
                     <h2>Distribución y Varianza por Paper</h2>
-                    <p>Muestra los tiempos de los 20 papers analizados para observar los picos y la volatilidad.</p>
+                    <p>Muestra los tiempos de los 20 papers analizados en escala logarítmica para comparar órdenes de magnitud sin ocultar los tiempos rápidos.</p>
                 </div>
                 <div class="legend-custom">
                     <div class="legend-item">
@@ -322,7 +322,7 @@
             <div class="card-header">
                 <div class="title-group">
                     <h2>Comparativa: Media, Mediana y Extremos</h2>
-                    <p>Resumen estadístico del rendimiento temporal entre la API en la nube (Gemini) e Inferencia Local (Qwen).</p>
+                    <p>Resumen estadístico del rendimiento temporal (escala logarítmica) entre la API en la nube (Gemini) e Inferencia Local (Qwen).</p>
                 </div>
             </div>
             <div class="chart-container">
@@ -343,7 +343,7 @@
         const qwenRaw = [718.67, 1585.17, 748.81, 488.52, 578.98, 354.98, 665.14, 973.8, 698.3, 1788.0, 664.09, 1960.89, 485.88, 937.45, 558.97, 824.72, 809.07, 872.7, 864.61, 1387.36];
         const baselineRaw = [5.94, 5.45, 5.89, 5.36, 5.63, 5.33, 6.24, 5.82, 6.1, 6.37, 6.36, 6.86, 49.39, 5.99, 5.06, 6.14, 6.64, 6.81, 5.44, 6.5];
         const baselineQwenRaw = [959.1, 752.62, 869.19, 402.16, 563.34, 321.06, 748.51, 1440.42, 644.99, 146.78, 139.79, 109.44, 116.07, 128.89, 483.22, 116.48, 119.43, 117.42, 1753.03, 1919.83];
-        const charsRaw = [73466, 70371, 88952, 48969, 64398, 30416, 85158, 129014, 90066, 248573, 156326, 112564, 568870, 147169, 53153, 172737, 240545, 151354, 51839, 98976];
+        const charsRaw = [73466, 70371, 88952, 48969, 64398, 30416, 85158, 129014, 90066, 248573, 156326, 112564, 500000, 147169, 53153, 172737, 240545, 151354, 51839, 98976];
         const labels = Array.from({length: 20}, (_, i) => `Paper ${i+1}`);
 
         const geminiDet = [420.63, 68.54, 58.89, 97.53, 75.76, 61.69, 53.47, 97.88, 69.96, 55.84];
@@ -361,9 +361,9 @@
                         label: 'Gemini (Segundos)',
                         data: geminiRaw,
                         borderColor: '#3b82f6',
-                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        backgroundColor: 'transparent',
                         pointBackgroundColor: '#3b82f6',
-                        fill: true,
+                        fill: false,
                         tension: 0.3,
                         borderWidth: 2
                     },
@@ -371,9 +371,9 @@
                         label: 'Qwen2.5 (Segundos)',
                         data: qwenRaw,
                         borderColor: '#f59e0b',
-                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        backgroundColor: 'transparent',
                         pointBackgroundColor: '#f59e0b',
-                        fill: true,
+                        fill: false,
                         tension: 0.3,
                         borderWidth: 2,
                         yAxisID: 'y'
@@ -382,9 +382,9 @@
                         label: 'Baseline Gemini (Segundos)',
                         data: baselineRaw,
                         borderColor: '#ef4444',
-                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        backgroundColor: 'transparent',
                         pointBackgroundColor: '#ef4444',
-                        fill: true,
+                        fill: false,
                         tension: 0.3,
                         borderWidth: 2,
                         yAxisID: 'y'
@@ -393,9 +393,9 @@
                         label: 'Baseline Qwen2.5 (Segundos)',
                         data: baselineQwenRaw,
                         borderColor: '#14b8a6',
-                        backgroundColor: 'rgba(20, 184, 166, 0.1)',
+                        backgroundColor: 'transparent',
                         pointBackgroundColor: '#14b8a6',
-                        fill: true,
+                        fill: false,
                         tension: 0.3,
                         borderWidth: 2,
                         yAxisID: 'y'
@@ -436,11 +436,19 @@
                 },
                 scales: {
                     y: {
-                        type: 'linear',
+                        type: 'logarithmic',
                         display: true,
                         position: 'left',
-                        beginAtZero: true,
-                        title: { display: true, text: 'Tiempo (segundos)' },
+                        min: 1,
+                        title: { display: true, text: 'Tiempo (segundos, escala log)' },
+                        ticks: {
+                            callback: function(value) {
+                                if ([1, 5, 10, 50, 100, 500, 1000, 2000].includes(Number(value))) {
+                                    return value + 's';
+                                }
+                                return null;
+                            }
+                        },
                         grid: { color: '#f1f5f9' },
                         border: { display: false }
                     },
@@ -515,8 +523,17 @@
                 },
                 scales: {
                     y: {
-                        beginAtZero: true,
-                        title: { display: true, text: 'Segundos' },
+                        type: 'logarithmic',
+                        min: 1,
+                        title: { display: true, text: 'Segundos (escala log)' },
+                        ticks: {
+                            callback: function(value) {
+                                if ([1, 5, 10, 50, 100, 500, 1000, 2000].includes(Number(value))) {
+                                    return value + 's';
+                                }
+                                return null;
+                            }
+                        },
                         grid: { color: '#f1f5f9' },
                         border: { display: false }
                     },

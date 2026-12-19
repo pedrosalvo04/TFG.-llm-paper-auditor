@@ -40,14 +40,14 @@
 **Ítem 7. Experiment Statistical Significance**
 - **Valoración Auditor:** Yes
 - **Justificación Auditor:** "We provide statistical significance analyses of the Pearson correlation differences between the full set and the similar or disagreed subsets in §Appendix D."
-- **Mi Valoración:** Medianamente correcto
-- **Mi Justificación:** El veredicto es acertado porque el artículo sí evalúa la significancia estadística. Sin embargo, la justificación evidencia un problema de procesamiento: la IA habla en primera persona ("We provide..."), lo que demuestra que se ha limitado a copiar en crudo la respuesta del checklist del autor, eludiendo su labor de análisis y paráfrasis.
+- **Mi Valoración:** Incorrecto
+- **Mi Justificación:** Fallo de auditoría por copia literal pasiva. La IA habla en primera persona ("We provide..."), demostrando que se limitó a regurgitar la respuesta del checklist del autor sin auditar el paper, omitiendo extraer las métricas de variabilidad, intervalos de confianza o pruebas de hipótesis exigidas por NeurIPS.
 
 **Ítem 8. Experiments Compute Resource**
 - **Valoración Auditor:** Yes
 - **Justificación Auditor:** "We include all experiments compute and human annotation resources in the Appendix, covering all resources used for mining queries, for generating model response, and for collecting human labels."
-- **Mi Valoración:** Medianamente correcto
-- **Mi Justificación:** Arrastra el mismo problema del ítem anterior. Aunque el "Yes" es válido, la herramienta copia la respuesta escrita por los autores en primera persona ("We include..."), sin extraer las métricas absolutas subyacentes del texto (ej. horas exactas consumidas o costes computacionales).
+- **Mi Valoración:** Incorrecto
+- **Mi Justificación:** Copia textual sin extracción empírica. La herramienta copia en primera persona la declaración genérica de los autores ("We include..."), eludiendo su labor de auditoría al no extraer ninguna métrica absoluta verificable de horas GPU, memoria o huella de carbono.
 
 **Ítem 9. Code of Ethics**
 - **Valoración Auditor:** Yes
@@ -70,8 +70,8 @@
 **Ítem 12. Licenses**
 - **Valoración Auditor:** Yes
 - **Justificación Auditor:** "The paper states, 'The creators or original owners of assets used in the paper are properly credited and are respected for the license and terms of use explicitly mentioned.' This indicates that all necessary licenses and terms of use have been respected."
-- **Mi Valoración:** Medianamente correcto
-- **Mi Justificación:** El veredicto no rompe la normativa, pero la argumentación refleja pereza extractiva. La herramienta vuelve a limitarse a copiar textualmente la respuesta burocrática general proporcionada por el autor, en lugar de inspeccionar el texto para localizar qué licencias operativas exactas (MIT, Apache, CC-BY) gobiernan los activos mencionados.
+- **Mi Valoración:** Incorrecto
+- **Mi Justificación:** Pereza extractiva y evasión de auditoría. La herramienta se limita a copiar la declaración genérica e informal del checklist del autor en lugar de inspeccionar el texto para identificar y verificar qué licencias de software y datos operativas (ej. MIT, Apache 2.0, CC-BY) rigen realmente los activos utilizados.
 
 **Ítem 13. Assets**
 - **Valoración Auditor:** N/A

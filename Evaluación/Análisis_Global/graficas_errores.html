@@ -15,8 +15,10 @@
             --text-main: #1e293b;
             --text-muted: #64748b;
             --border-color: #e2e8f0;
+            --tp-color: #22c55e;
+            --tn-color: #3b82f6;
             --fp-color: #ef4444; /* Rojo para Falsos Positivos (Alucinaciones) */
-            --fn-color: #64748b; /* Gris para Falsos Negativos (Ceguera/Sobre-estricto) */
+            --fn-color: #64748b; /* Gris para Falsos Negativos (Omisiones) */
         }
 
         body {
@@ -139,6 +141,80 @@
             color: var(--text-muted);
         }
 
+        /* Matrix table styles */
+        .matrix-section {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .matrix-section h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin: 0 0 8px 0;
+        }
+
+        .matrix-section p.section-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0 0 18px 0;
+            line-height: 1.5;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .confusion-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        .confusion-table th, .confusion-table td {
+            padding: 12px 14px;
+            border: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        .confusion-table th {
+            background-color: #f1f5f9;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        .badge-cell {
+            font-weight: 600;
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 4px;
+        }
+
+        .badge-tp { background-color: #dcfce7; color: #166534; }
+        .badge-tn { background-color: #e0e7ff; color: #3730a3; }
+        .badge-fp { background-color: #fee2e2; color: #991b1b; }
+        .badge-fn { background-color: #f1f5f9; color: #475569; }
+
+        .clarification-note {
+            margin-top: 25px;
+            padding: 16px 20px;
+            background-color: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.88rem;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .clarification-note strong {
+            color: #0f172a;
+        }
+
         /* Animations */
         @keyframes fadeInDown {
             from { opacity: 0; transform: translateY(-20px); }
@@ -167,9 +243,8 @@
         <div class="card">
             <div class="card-header">
                 <div class="title-group">
-                    <h2>Distribución del tipo de error cuando la IA falla</h2>
-                    <p><b>Falso Positivo (Alucinación):</b> El modelo evaluó el paper como "Cumple (Yes)" pero era falso. Es un comportamiento peligrosamente optimista.<br>
-                    <b>Falso Negativo (Sobre-estricto):</b> El modelo evaluó el paper como "No Cumple (No/NA)" pero la información sí estaba presente. Es un comportamiento ciego o demasiado estricto.</p>
+                    <h2>Distribución y desglose de aciertos y errores</h2>
+                    <p>Clasificación del desempeño del auditor automático frente a la verdad fundamental (Ground Truth humano) en los 320 ítems evaluados (20 papers × 16 criterios).</p>
                 </div>
             </div>
             
@@ -180,15 +255,80 @@
             <div class="legend-custom">
                 <div class="legend-item">
                     <div class="legend-color" style="background-color: #4ade80;"></div>
-                    <span>Aciertos (Correcto)</span>
+                    <span>Aciertos Totales (VP + VN)</span>
                 </div>
                 <div class="legend-item">
                     <div class="legend-color" style="background-color: #f87171;"></div>
-                    <span>Falsos Positivos (Alucina Cumplimiento)</span>
+                    <span>Falsos Positivos (Alucinación / Falso Cumplimiento)</span>
                 </div>
                 <div class="legend-item">
                     <div class="legend-color" style="background-color: #94a3b8;"></div>
-                    <span>Falsos Negativos (Ciego/Sobre-estricto)</span>
+                    <span>Falsos Negativos (Omisión / Ceguera)</span>
+                </div>
+            </div>
+
+            <!-- Matriz de Confusión / Tabla explicativa -->
+            <div class="matrix-section">
+                <h3>Matriz de Clasificación de Decisiones (4 Variantes)</h3>
+                <p class="section-desc">
+                    El universo de evaluación está compuesto por <strong>320 ítems totales</strong>. Cada predicción del auditor frente a la verdad terreno se clasifica en una de las cuatro categorías exhaustivas y mutuamente excluyentes:
+                </p>
+
+                <div class="table-responsive">
+                    <table class="confusion-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 22%;">Categoría</th>
+                                <th style="width: 18%;">Predicción del Auditor</th>
+                                <th style="width: 18%;">Realidad (Ground Truth)</th>
+                                <th style="width: 42%;">Significado e Impacto en la Auditoría</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span class="badge-cell badge-tp">Verdadero Positivo (VP)</span><br>
+                                    <em>Incluido en "Aciertos"</em>
+                                </td>
+                                <td><strong>Cumple</strong> (Yes)</td>
+                                <td><strong>Cumple</strong> (Yes)</td>
+                                <td><strong>Acierto de detección:</strong> El artículo contiene la evidencia requerida y el auditor la encuentra, extrae y valida correctamente.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="badge-cell badge-tn">Verdadero Negativo (VN)</span><br>
+                                    <em>Incluido en "Aciertos"</em>
+                                </td>
+                                <td><strong>No cumple / NA</strong></td>
+                                <td><strong>No cumple / NA</strong></td>
+                                <td><strong>Acierto de rechazo:</strong> El artículo carece legítimamente del requisito (o no aplica) y el auditor constata con rigor dicha ausencia sin inventar datos.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="badge-cell badge-fp">Falso Positivo (FP)</span><br>
+                                    <em>Error tipo I</em>
+                                </td>
+                                <td><strong>Cumple</strong> (Yes)</td>
+                                <td><strong>No cumple / NA</strong></td>
+                                <td><strong>Alucinación / Permisividad:</strong> El auditor da por bueno un criterio no cumplido inventando citas o asumiendo requisitos no demostrados. Es un error crítico por validar investigaciones deficientes.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="badge-cell badge-fn">Falso Negativo (FN)</span><br>
+                                    <em>Error tipo II</em>
+                                </td>
+                                <td><strong>No cumple / NA</strong></td>
+                                <td><strong>Cumple</strong> (Yes)</td>
+                                <td><strong>Omisión / Ceguera:</strong> El artículo sí contiene y cumple el criterio, pero el auditor no es capaz de localizar la evidencia o descarta citas válidas por hiper-rigidez en el filtrado.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="clarification-note">
+                    <strong>Nota Metodológica sobre Métricas y Denominadores:</strong><br>
+                    • <strong>¿Por qué se suman en esta gráfica?</strong> Esta visualización representa la <em>partición completa</em> del universo de los 320 ítems evaluados: <code>Total (100%) = Aciertos (VP + VN) + Falsos Positivos (FP) + Falsos Negativos (FN)</code>. Al compartir exactamente el mismo denominador (N = 320 ítems), sus proporciones son aditivas y completan el 100% del volumen auditado.<br>
+                    • <strong>Distinción con las tasas derivadas:</strong> Lo que <em>no</em> debe sumarse nunca son las tasas condicionales o métricas aisladas (por ejemplo: la <em>Tasa de Falsos Positivos</em> \(FPR = FP / (FP + VN)\), la <em>Sensibilidad/Recall</em> \(TP / (TP + FN)\) o la <em>Precisión</em> \(TP / (TP + FP)\)), dado que cada una de ellas opera sobre subconjuntos de referencia distintos (positivos reales, negativos reales o predicciones positivas).
                 </div>
             </div>
 
@@ -202,25 +342,25 @@
         
         const totalItems = 320; // 20 papers * 16 items
         
-        // Gemini
-        const geminiFP = 24.6;
-        const geminiFN = 17.4;
-        const geminiCorrect = totalItems - (geminiFP + geminiFN);
+        // Gemini 3.1 Flash Lite (SOTA)
+        const geminiFP = 24.0;
+        const geminiFN = 18.0;
+        const geminiCorrect = 278.0; // 86.88%
         
-        // Qwen
-        const qwenFP = 33.9;
-        const qwenFN = 75.9;
-        const qwenCorrect = totalItems - (qwenFP + qwenFN);
-        
-        // Baseline
-        const baselineFP = 54.7;
-        const baselineFN = 17.2;
-        const baselineCorrect = totalItems - (baselineFP + baselineFN);
+        // Baseline Gemini (Single-Prompt)
+        const baselineFP = 49.0;
+        const baselineFN = 77.5;
+        const baselineCorrect = 193.5; // 60.47%
 
-        // Baseline Qwen
-        const baselineQwenFP = 74.5;
-        const baselineQwenFN = 150.0;
-        const baselineQwenCorrect = totalItems - (baselineQwenFP + baselineQwenFN);
+        // Qwen 2.5 7B (SOTA Local)
+        const qwenFP = 57.5;
+        const qwenFN = 47.0;
+        const qwenCorrect = 215.5; // 67.34%
+        
+        // Baseline Qwen 2.5 (Single-Prompt)
+        const baselineQwenFP = 78.5;
+        const baselineQwenFN = 146.0;
+        const baselineQwenCorrect = 95.5; // 29.84%
 
         const ctx = document.getElementById('stackedBarChart').getContext('2d');
         new Chart(ctx, {
@@ -229,7 +369,7 @@
                 labels: ['Gemini Flash Lite', 'Baseline Gemini (Single-Prompt)', 'Qwen 2.5 7B', 'Baseline Qwen2.5 (Single-Prompt)'],
                 datasets: [
                     {
-                        label: 'Aciertos',
+                        label: 'Aciertos (VP + VN)',
                         data: [
                             (geminiCorrect / totalItems) * 100,
                             (baselineCorrect / totalItems) * 100,
@@ -251,7 +391,7 @@
                         borderRadius: 4
                     },
                     {
-                        label: 'Falsos Negativos (Ceguera)',
+                        label: 'Falsos Negativos (Omisión / Ceguera)',
                         data: [
                             (geminiFN / totalItems) * 100,
                             (baselineFN / totalItems) * 100,
@@ -287,7 +427,7 @@
                                 } else if (context.datasetIndex === 2) {
                                     rawValue = index === 0 ? geminiFN : (index === 1 ? baselineFN : (index === 2 ? qwenFN : baselineQwenFN));
                                 }
-                                return ` ${context.dataset.label}: ${rawValue} ítems (${percent}%)`;
+                                return ` ${context.dataset.label}: ${rawValue.toFixed(1)} ítems (${percent}%)`;
                             }
                         }
                     }

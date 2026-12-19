@@ -892,6 +892,8 @@
 - **Justificación Auditor:** We used LLMs to aid in polishing and rephrasing parts of the manuscript, including improving readability. The model was not used for generating ideas, designing methods, running experiments, or analyzing results. All scientific content, claims, and conclusions are solely the responsibility of the authors.
 - **Mi Valoración:** Correcto
 - **Mi Justificación:** Localiza la declaración explícita de los autores sobre el alcance limitado del uso de modelos de lenguaje.
+
+
 # Paper 10: OLMo 2 (Auditor: Gemini Básico)
 
 

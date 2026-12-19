@@ -88,8 +88,8 @@
 **Ítem 15. IRB Approvals**
 - **Valoración Auditor:** Yes
 - **Justificación Auditor:** "The paper states in the 'Human subjects' extraction that 'Crowdworkers used for video capture and annotation; compensated with hourly wage; consented via third-party vendor.' Furthermore, the 'Code of ethics' section notes that the 'Project underwent an internal review process' and that the 'Contracted third-party provided representations regarding notices and consents.'"
-- **Mi Valoración:** Medianamente correcto
-- **Mi Justificación:** Acepta que los procesos de revisión interna y el uso de proveedores regulados actúan como mecanismo de consentimiento institucional para este tipo de recolección en visión. Sin embargo, vuelve a sufrir de fuga de contexto en su redacción ("states in the 'Human subjects' extraction") .
+- **Mi Valoración:** Incorrecto
+- **Mi Justificación:** Falso positivo y doble fallo. En primer lugar, una revisión interna corporativa con proveedores comerciales de datos no equivale a una aprobación formal de una Junta de Revisión Institucional (IRB) o comité de ética independiente según la normativa NeurIPS. En segundo lugar, la justificación de la IA sufre una fuga directa de variables del backend ("states in the 'Human subjects' extraction"), invalidando la respuesta.
 
 **Ítem 16. Declaration of LLM Usage**
 - **Valoración Auditor:** N/A

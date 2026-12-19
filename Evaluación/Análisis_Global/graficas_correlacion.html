@@ -57,7 +57,7 @@
 
         .dashboard {
             width: 100%;
-            max-width: 1200px;
+            max-width: 1550px;
             animation: fadeInUp 0.6s ease-out backwards;
             animation-delay: 0.1s;
         }
@@ -118,7 +118,7 @@
 
         .chart-container {
             position: relative;
-            height: 550px;
+            height: 620px;
             width: 100%;
         }
 
@@ -155,11 +155,11 @@
                     <div class="legend-custom">
                         <div class="legend-item">
                             <div class="legend-color" style="background-color: var(--accent-gemini);"></div>
-                            <span>Gemini 3.1 Flash Lite</span>
+                            <span>Gemini</span>
                         </div>
                         <div class="legend-item">
                             <div class="legend-color" style="background-color: var(--accent-gemini-basico);"></div>
-                            <span>Gemini 3.1 Flash (Básico)</span>
+                            <span>Gemini Baseline</span>
                         </div>
                         <div class="legend-item">
                             <div class="legend-color" style="background-color: var(--accent-qwen);"></div>
@@ -186,106 +186,101 @@
         Chart.defaults.font.size = 13;
         
         const geminiData = [
-          { "paper_id": 1, "x": 73466, "y": 7.19 },
-          { "paper_id": 2, "x": 70371, "y": 8.75 },
-          { "paper_id": 3, "x": 88952, "y": 10.00 },
-          { "paper_id": 4, "x": 48969, "y": 9.06 },
-          { "paper_id": 5, "x": 64398, "y": 9.06 },
-          { "paper_id": 6, "x": 30416, "y": 9.69 },
-          { "paper_id": 7, "x": 85158, "y": 9.38 },
-          { "paper_id": 8, "x": 129014, "y": 7.50 },
-          { "paper_id": 9, "x": 90066, "y": 7.81 },
-          { "paper_id": 10, "x": 248573, "y": 10.00 },
-          { "paper_id": 11, "x": 156326, "y": 8.75 },
-          { "paper_id": 12, "x": 112564, "y": 7.19 },
-          { "paper_id": 13, "x": 568870, "y": 8.44 },
-          { "paper_id": 14, "x": 147169, "y": 8.44 },
-          { "paper_id": 15, "x": 53153, "y": 8.75 },
-          { "paper_id": 16, "x": 172737, "y": 9.06 },
-          { "paper_id": 17, "x": 240545, "y": 8.75 },
-          { "paper_id": 18, "x": 151354, "y": 8.44 },
-          { "paper_id": 19, "x": 51839, "y": 9.06 },
-          { "paper_id": 20, "x": 98976, "y": 8.44 }
+          { "paper_id": 1, "x": 73466, "y": 71.9 },
+          { "paper_id": 2, "x": 70371, "y": 87.5 },
+          { "paper_id": 3, "x": 88952, "y": 100.0 },
+          { "paper_id": 4, "x": 48969, "y": 90.6 },
+          { "paper_id": 5, "x": 64398, "y": 90.6 },
+          { "paper_id": 6, "x": 30416, "y": 96.9 },
+          { "paper_id": 7, "x": 85158, "y": 93.8 },
+          { "paper_id": 8, "x": 129014, "y": 75.0 },
+          { "paper_id": 9, "x": 90066, "y": 78.1 },
+          { "paper_id": 10, "x": 248573, "y": 100.0 },
+          { "paper_id": 11, "x": 156326, "y": 87.5 },
+          { "paper_id": 12, "x": 112564, "y": 71.9 },
+          { "paper_id": 13, "x": 500000, "y": 84.4 },
+          { "paper_id": 14, "x": 147169, "y": 84.4 },
+          { "paper_id": 15, "x": 53153, "y": 87.5 },
+          { "paper_id": 16, "x": 172737, "y": 90.6 },
+          { "paper_id": 17, "x": 240545, "y": 87.5 },
+          { "paper_id": 18, "x": 151354, "y": 84.4 },
+          { "paper_id": 19, "x": 51839, "y": 90.6 },
+          { "paper_id": 20, "x": 98976, "y": 84.4 }
         ];
 
         const qwenData = [
-          { "paper_id": 1, "x": 73466, "y": 5.62 },
-          { "paper_id": 2, "x": 70371, "y": 6.56 },
-          { "paper_id": 3, "x": 88952, "y": 6.88 },
-          { "paper_id": 4, "x": 48969, "y": 6.25 },
-          { "paper_id": 5, "x": 64398, "y": 7.19 },
-          { "paper_id": 6, "x": 30416, "y": 6.09 },
-          { "paper_id": 7, "x": 85158, "y": 0.00 },
-          { "paper_id": 8, "x": 129014, "y": 3.75 },
-          { "paper_id": 9, "x": 90066, "y": 5.31 },
-          { "paper_id": 10, "x": 248573, "y": 9.69 },
-          { "paper_id": 11, "x": 156326, "y": 8.75 },
-          { "paper_id": 12, "x": 112564, "y": 5.31 },
-          { "paper_id": 13, "x": 568870, "y": 6.56 },
-          { "paper_id": 14, "x": 147169, "y": 8.44 },
-          { "paper_id": 15, "x": 53153, "y": 8.75 },
-          { "paper_id": 16, "x": 172737, "y": 8.75 },
-          { "paper_id": 17, "x": 240545, "y": 6.56 },
-          { "paper_id": 18, "x": 151354, "y": 5.31 },
-          { "paper_id": 19, "x": 51839, "y": 7.19 },
-          { "paper_id": 20, "x": 98976, "y": 8.44 }
+          { "paper_id": 1, "x": 73466, "y": 56.2 },
+          { "paper_id": 2, "x": 70371, "y": 65.6 },
+          { "paper_id": 3, "x": 88952, "y": 68.8 },
+          { "paper_id": 4, "x": 48969, "y": 62.5 },
+          { "paper_id": 5, "x": 64398, "y": 71.9 },
+          { "paper_id": 6, "x": 30416, "y": 71.9 },
+          { "paper_id": 7, "x": 85158, "y": 50.0 },
+          { "paper_id": 8, "x": 129014, "y": 37.5 },
+          { "paper_id": 9, "x": 90066, "y": 53.1 },
+          { "paper_id": 10, "x": 248573, "y": 96.9 },
+          { "paper_id": 11, "x": 156326, "y": 81.2 },
+          { "paper_id": 12, "x": 112564, "y": 53.1 },
+          { "paper_id": 13, "x": 500000, "y": 56.2 },
+          { "paper_id": 14, "x": 147169, "y": 84.4 },
+          { "paper_id": 15, "x": 53153, "y": 87.5 },
+          { "paper_id": 16, "x": 172737, "y": 84.4 },
+          { "paper_id": 17, "x": 240545, "y": 56.2 },
+          { "paper_id": 18, "x": 151354, "y": 53.1 },
+          { "paper_id": 19, "x": 51839, "y": 71.9 },
+          { "paper_id": 20, "x": 98976, "y": 84.4 }
         ];
 
         const baselineData = [
-          { "paper_id": 1, "x": 73466, "y": 5.94 },
-          { "paper_id": 2, "x": 70371, "y": 6.56 },
-          { "paper_id": 3, "x": 88952, "y": 6.25 },
-          { "paper_id": 4, "x": 48969, "y": 8.12 },
-          { "paper_id": 5, "x": 64398, "y": 7.19 },
-          { "paper_id": 6, "x": 30416, "y": 6.56 },
-          { "paper_id": 7, "x": 85158, "y": 9.38 },
-          { "paper_id": 8, "x": 129014, "y": 4.06 },
-          { "paper_id": 9, "x": 90066, "y": 6.88 },
-          { "paper_id": 10, "x": 248573, "y": 9.69 },
-          { "paper_id": 11, "x": 156326, "y": 8.75 },
-          { "paper_id": 12, "x": 112564, "y": 7.19 },
-          { "paper_id": 13, "x": 568870, "y": 6.88 },
-          { "paper_id": 14, "x": 147169, "y": 9.38 },
-          { "paper_id": 15, "x": 53153, "y": 9.06 },
-          { "paper_id": 16, "x": 172737, "y": 9.06 },
-          { "paper_id": 17, "x": 240545, "y": 9.38 },
-          { "paper_id": 18, "x": 151354, "y": 7.81 },
-          { "paper_id": 19, "x": 51839, "y": 9.06 },
-          { "paper_id": 20, "x": 98976, "y": 7.81 }
+          { "paper_id": 1, "x": 73466, "y": 40.6 },
+          { "paper_id": 2, "x": 70371, "y": 56.2 },
+          { "paper_id": 3, "x": 88952, "y": 68.8 },
+          { "paper_id": 4, "x": 48969, "y": 59.4 },
+          { "paper_id": 5, "x": 64398, "y": 59.4 },
+          { "paper_id": 6, "x": 30416, "y": 59.4 },
+          { "paper_id": 7, "x": 85158, "y": 40.6 },
+          { "paper_id": 8, "x": 129014, "y": 59.4 },
+          { "paper_id": 9, "x": 90066, "y": 59.4 },
+          { "paper_id": 10, "x": 248573, "y": 96.9 },
+          { "paper_id": 11, "x": 156326, "y": 50.0 },
+          { "paper_id": 12, "x": 112564, "y": 62.5 },
+          { "paper_id": 13, "x": 500000, "y": 46.9 },
+          { "paper_id": 14, "x": 147169, "y": 50.0 },
+          { "paper_id": 15, "x": 53153, "y": 68.8 },
+          { "paper_id": 16, "x": 172737, "y": 68.8 },
+          { "paper_id": 17, "x": 240545, "y": 65.6 },
+          { "paper_id": 18, "x": 151354, "y": 50.0 },
+          { "paper_id": 19, "x": 51839, "y": 87.5 },
+          { "paper_id": 20, "x": 98976, "y": 59.4 }
         ];
 
         const baselineQwenData = [
-          { "paper_id": 1, "x": 73466, "y": 3.75 },
-          { "paper_id": 2, "x": 70371, "y": 5.31 },
-          { "paper_id": 3, "x": 88952, "y": 5.00 },
-          { "paper_id": 4, "x": 48969, "y": 5.31 },
-          { "paper_id": 5, "x": 64398, "y": 4.06 },
-          { "paper_id": 6, "x": 30416, "y": 6.25 },
-          { "paper_id": 7, "x": 85158, "y": 1.88 },
-          { "paper_id": 8, "x": 129014, "y": 4.69 },
-          { "paper_id": 9, "x": 90066, "y": 5.62 },
-          { "paper_id": 10, "x": 248573, "y": 3.44 },
-          { "paper_id": 11, "x": 156326, "y": 0.00 },
-          { "paper_id": 12, "x": 112564, "y": 0.00 },
-          { "paper_id": 13, "x": 568870, "y": 4.06 },
-          { "paper_id": 14, "x": 147169, "y": 0.00 },
-          { "paper_id": 15, "x": 53153, "y": 2.19 },
-          { "paper_id": 16, "x": 172737, "y": 1.56 },
-          { "paper_id": 17, "x": 240545, "y": 0.00 },
-          { "paper_id": 18, "x": 151354, "y": 0.00 },
-          { "paper_id": 19, "x": 51839, "y": 3.75 },
-          { "paper_id": 20, "x": 98976, "y": 2.81 }
+          { "paper_id": 1, "x": 73466, "y": 37.5 },
+          { "paper_id": 2, "x": 70371, "y": 53.1 },
+          { "paper_id": 3, "x": 88952, "y": 50.0 },
+          { "paper_id": 4, "x": 48969, "y": 53.1 },
+          { "paper_id": 5, "x": 64398, "y": 40.6 },
+          { "paper_id": 6, "x": 30416, "y": 62.5 },
+          { "paper_id": 7, "x": 85158, "y": 18.8 },
+          { "paper_id": 8, "x": 129014, "y": 46.9 },
+          { "paper_id": 9, "x": 90066, "y": 56.2 },
+          { "paper_id": 10, "x": 248573, "y": 34.4 },
+          { "paper_id": 11, "x": 156326, "y": 0.0 },
+          { "paper_id": 12, "x": 112564, "y": 0.0 },
+          { "paper_id": 13, "x": 500000, "y": 40.6 },
+          { "paper_id": 14, "x": 147169, "y": 0.0 },
+          { "paper_id": 15, "x": 53153, "y": 21.9 },
+          { "paper_id": 16, "x": 172737, "y": 15.6 },
+          { "paper_id": 17, "x": 240545, "y": 0.0 },
+          { "paper_id": 18, "x": 151354, "y": 0.0 },
+          { "paper_id": 19, "x": 51839, "y": 37.5 },
+          { "paper_id": 20, "x": 98976, "y": 28.1 }
         ];
-
-        // Extraemos las 20 longitudes únicas y las ordenamos para crear el eje categórico
-        const uniqueChars = Array.from(new Set([...geminiData, ...baselineData, ...qwenData, ...baselineQwenData].map(p => p.x))).sort((a, b) => a - b);
-        const labels = uniqueChars.map(c => (c / 1000).toFixed(0) + 'k');
 
         const prepareDataset = (dataset) => {
             return dataset.map(p => {
-                const label = (p.x / 1000).toFixed(0) + 'k';
                 return {
-                    x: label,
+                    x: p.x,
                     y: p.y,
                     original_y: p.y,
                     paper_id: p.paper_id,
@@ -310,7 +305,7 @@
         
         Object.values(collisions).forEach(group => {
             if (group.length > 1) {
-                const spread = 2.0; // 2% de separación vertical visual
+                const spread = 2.6; // Separación vertical para evitar solapamientos exactos
                 const step = spread / (group.length - 1);
                 const start = -spread / 2;
                 group.forEach((p, index) => {
@@ -319,28 +314,28 @@
             }
         });
 
-        // Calcular regresión lineal visual basada en el ORDEN (índice categórico) para que cuadre con la gráfica
+        // Calcular regresión lineal estándar sobre el valor real continuo en el eje X
         const calculateTrendline = (dataset) => {
             const n = dataset.length;
             let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
             
             dataset.forEach(p => {
-                const xIndex = uniqueChars.indexOf(p.original_x);
+                const x = p.original_x;
                 const y = p.original_y; 
-                sumX += xIndex;
+                sumX += x;
                 sumY += y;
-                sumXY += xIndex * y;
-                sumXX += xIndex * xIndex;
+                sumXY += x * y;
+                sumXX += x * x;
             });
             const m = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX);
             const b = (sumY - m * sumX) / n;
             
-            // Generar los puntos Y esperados para cada columna
-            return uniqueChars.map((charCount, xIndex) => {
-                const yVal = m * xIndex + b;
-                const label = (charCount / 1000).toFixed(0) + 'k';
-                return { x: label, y: yVal, isTrend: true };
-            });
+            const minX = 0;
+            const maxX = 550000;
+            return [
+                { x: minX, y: m * minX + b, isTrend: true },
+                { x: maxX, y: m * maxX + b, isTrend: true }
+            ];
         };
 
         const gTrend = calculateTrendline(gData);
@@ -351,9 +346,8 @@
         const ctx = document.getElementById('scatterChart').getContext('2d');
         
         new Chart(ctx, {
-            type: 'line',
+            type: 'scatter',
             data: {
-                labels: labels,
                 datasets: [
                     {
                         label: 'Gemini',
@@ -366,7 +360,7 @@
                         pointHoverRadius: 10
                     },
                     {
-                        label: 'Gemini 3.1 Flash (Básico)',
+                        label: 'Gemini Baseline',
                         data: bData,
                         showLine: false,
                         backgroundColor: 'rgba(20, 184, 166, 0.7)',
@@ -376,7 +370,7 @@
                         pointHoverRadius: 10
                     },
                     {
-                        label: 'Qwen2.5',
+                        label: 'Qwen 2.5',
                         data: qData,
                         showLine: false,
                         backgroundColor: 'rgba(245, 158, 11, 0.7)',
@@ -407,7 +401,7 @@
                         fill: false
                     },
                     {
-                        label: 'Tendencia Gemini (Básico)',
+                        label: 'Tendencia Gemini Baseline',
                         data: bTrend,
                         showLine: true,
                         borderColor: 'rgba(20, 184, 166, 0.6)',
@@ -418,7 +412,7 @@
                         fill: false
                     },
                     {
-                        label: 'Tendencia Qwen2.5',
+                        label: 'Tendencia Qwen 2.5',
                         data: qTrend,
                         showLine: true,
                         borderColor: 'rgba(217, 119, 6, 0.6)',
@@ -466,7 +460,7 @@
                                 const paperId = context.raw.paper_id;
                                 const originalX = context.raw.original_x;
                                 const chars = originalX.toLocaleString('es-ES');
-                                const acc = context.raw.original_y;
+                                const acc = typeof context.raw.original_y === 'number' ? context.raw.original_y.toFixed(1) : context.raw.original_y;
                                 return ` Paper ${paperId}: ${acc}% prec. (${chars} chars)`;
                             }
                         }
@@ -476,20 +470,28 @@
                     y: {
                         beginAtZero: true,
                         max: 105,
-                        title: { display: true, text: 'Precisión Global (%)', font: { weight: '600' } },
+                        title: { display: true, text: 'Puntuación Normalizada (%)', font: { weight: '600' } },
                         ticks: {
                             stepSize: 20,
-                            callback: function(value) { return value + '%' },
+                            callback: function(value) {
+                                if (value > 100) return '';
+                                return value + '%';
+                            },
                             font: { weight: '500' }
                         },
                         grid: {
-                            color: '#f1f5f9',
+                            color: function(context) {
+                                if (context.tick.value > 100) return 'transparent';
+                                return '#f1f5f9';
+                            },
                             drawBorder: false,
                         },
                         border: { display: false }
                     },
                     x: {
-                        type: 'category',
+                        type: 'linear',
+                        min: 0,
+                        max: 550000,
                         title: { display: true, text: 'Longitud del Documento (Caracteres)', font: { weight: '600' } },
                         grid: {
                             color: '#f1f5f9',
@@ -497,8 +499,10 @@
                         },
                         ticks: {
                             font: { weight: '500' },
-                            maxRotation: 45,
-                            minRotation: 45
+                            stepSize: 50000,
+                            callback: function(value) {
+                                return (value / 1000) + 'k';
+                            }
                         },
                         border: { display: false }
                     }

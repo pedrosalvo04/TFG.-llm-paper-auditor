@@ -148,10 +148,10 @@
         <div class="card">
             <div class="card-header">
                 <div class="kpi-card" style="display: flex; gap: 20px; font-size: 1.05rem; font-weight: 600; color: #334155;">
-                    <div>Exactitud Global:</div>
+                    <div>Puntuación Normalizada Media:</div>
                     <div>Gemini <span style="color: var(--accent-gemini);">86.9%</span></div>
                     <div>Baseline (Gemini) <span style="color: var(--accent-baseline);">60.5%</span></div>
-                    <div>Qwen2.5 <span style="color: var(--accent-qwen);">68.8%</span></div>
+                    <div>Qwen2.5 <span style="color: var(--accent-qwen);">67.3%</span></div>
                     <div>Baseline (Qwen2.5) <span style="color: var(--accent-baseline-qwen);">29.8%</span></div>
                 </div>
                 <div class="legend-custom">
@@ -186,12 +186,12 @@
         Chart.defaults.font.family = "'Inter', sans-serif";
         Chart.defaults.font.size = 13;
         
-        // Datos de precisión extraídos por el parser
+        // Datos de precisión extraídos por el parser (% de acierto por criterio sobre los 20 papers)
         const items = ['Claims', 'Limits', 'Theory', 'Repro', 'OpenA', 'ExpSet', 'StatSig', 'Compute', 'Ethics', 'Impact', 'Guard', 'Licen', 'Assets', 'Crowds', 'IRB', 'LLM Use'];
-        const geminiData = [7.19, 8.75, 10.0, 9.06, 9.06, 9.69, 9.38, 7.5, 7.81, 10.0, 8.75, 7.19, 8.44, 8.44, 8.75, 9.06, 8.75, 8.44, 9.06, 8.44];
-        const qwenData = [5.62, 6.56, 6.88, 6.25, 7.19, 6.09, 0.0, 3.75, 5.31, 9.69, 8.75, 5.31, 6.56, 8.44, 8.75, 8.75, 6.56, 5.31, 7.19, 8.44];
-        const baselineData = [5.94, 6.56, 6.25, 8.12, 7.19, 6.56, 9.38, 4.06, 6.88, 9.69, 8.75, 7.19, 6.88, 9.38, 9.06, 9.06, 9.38, 7.81, 9.06, 7.81];
-        const baselineQwenData = [3.75, 5.31, 5.0, 5.31, 4.06, 6.25, 1.88, 4.69, 5.62, 3.44, 0.0, 0.0, 4.06, 0.0, 2.19, 1.56, 0.0, 0.0, 3.75, 2.81];
+        const geminiData = [100.0, 100.0, 85.0, 77.5, 85.0, 100.0, 77.5, 87.5, 87.5, 90.0, 82.5, 57.5, 85.0, 95.0, 85.0, 95.0];
+        const baselineData = [100.0, 90.0, 20.0, 85.0, 10.0, 92.5, 92.5, 80.0, 50.0, 72.5, 65.0, 32.5, 60.0, 12.5, 92.5, 12.5];
+        const qwenData = [100.0, 90.0, 75.0, 60.0, 65.0, 92.5, 65.0, 65.0, 55.0, 67.5, 67.5, 37.5, 45.0, 60.0, 82.5, 50.0];
+        const baselineQwenData = [42.5, 25.0, 22.5, 32.5, 32.5, 52.5, 17.5, 40.0, 25.0, 20.0, 12.5, 40.0, 25.0, 25.0, 37.5, 27.5];
 
         const ctx = document.getElementById('accuracyChart').getContext('2d');
         
@@ -270,6 +270,7 @@
                     y: {
                         beginAtZero: true,
                         max: 100,
+                        title: { display: true, text: 'Puntuación Normalizada (%)', font: { weight: '600' } },
                         ticks: {
                             stepSize: 25,
                             callback: function(value) { return value + '%' },

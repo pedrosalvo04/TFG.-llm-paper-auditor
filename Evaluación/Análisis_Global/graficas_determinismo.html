@@ -118,6 +118,7 @@
         .legend-custom {
             display: flex;
             gap: 20px;
+            flex-wrap: wrap;
         }
         
         .legend-item {
@@ -128,6 +129,11 @@
             font-weight: 500;
             color: #334155;
         }
+
+        .legend-badge {
+            font-weight: 700;
+            margin-left: 2px;
+        }
         
         .legend-color {
             width: 14px;
@@ -137,7 +143,7 @@
 
         .chart-container {
             position: relative;
-            height: 350px;
+            height: 420px;
             width: 100%;
         }
         
@@ -178,26 +184,26 @@
     </div>
 
     <div class="dashboard">
-        <!-- Gráfica 1: Consistencia de Veredictos (Line/Area Chart) -->
+        <!-- Gráfica 1: Consistencia de Veredictos (Puntos / Dot Plot) -->
         <div class="card full-width">
             <div class="card-header">
 
                 <div class="legend-custom">
                     <div class="legend-item">
-                        <div class="legend-color" style="background-color: var(--accent-gemini);"></div>
-                        <span>Gemini 3.1 Flash Lite</span>
+                        <div class="legend-color" style="background-color: var(--accent-gemini); border-radius: 50%;"></div>
+                        <span>Gemini 3.1 Flash Lite: <strong class="legend-badge" style="color: var(--accent-gemini);">100%</strong></span>
                     </div>
                     <div class="legend-item">
-                        <div class="legend-color" style="background-color: var(--accent-gemini-basico);"></div>
-                        <span>Gemini 3.1 Flash (Básico)</span>
+                        <div class="legend-color" style="background-color: var(--accent-gemini-basico); border-radius: 50%;"></div>
+                        <span>Gemini 3.1 Flash (Básico): <strong class="legend-badge" style="color: var(--accent-gemini-basico);">100%</strong></span>
                     </div>
                     <div class="legend-item">
-                        <div class="legend-color" style="background-color: var(--accent-qwen);"></div>
-                        <span>Qwen2.5</span>
+                        <div class="legend-color" style="background-color: var(--accent-qwen); border-radius: 50%;"></div>
+                        <span>Qwen2.5: <strong class="legend-badge" style="color: var(--accent-qwen);">95.6%</strong></span>
                     </div>
                     <div class="legend-item">
-                        <div class="legend-color" style="background-color: var(--accent-qwen-basico);"></div>
-                        <span>Qwen2.5 Básico</span>
+                        <div class="legend-color" style="background-color: var(--accent-qwen-basico); border-radius: 50%;"></div>
+                        <span>Qwen2.5 Básico: <strong class="legend-badge" style="color: var(--accent-qwen-basico);">96.9%</strong></span>
                     </div>
                 </div>
             </div>
@@ -212,8 +218,8 @@
             <div class="card">
                 <div class="card-header" style="justify-content: center; text-align: center;">
                     <div class="title-group">
-                        <h2>Perfil de Estabilidad: Gemini 3.1 Flash Lite</h2>
-                        <p>Distribución de los 16 ítems según su nivel de determinismo.</p>
+                        <h2>Perfil de Estabilidad: Gemini 3.1 Flash Lite <span style="color: var(--accent-gemini); font-size: 1.15rem;">(100% Determinista)</span></h2>
+                        <p>16 de 16 ítems con consistencia perfecta (100%).</p>
                     </div>
                 </div>
                 <div class="chart-container doughnut-container">
@@ -224,8 +230,8 @@
             <div class="card">
                 <div class="card-header" style="justify-content: center; text-align: center;">
                     <div class="title-group">
-                        <h2>Perfil de Estabilidad: Gemini 3.1 Flash (Básico)</h2>
-                        <p>Distribución de los 16 ítems según su nivel de determinismo.</p>
+                        <h2>Perfil de Estabilidad: Gemini 3.1 Flash (Básico) <span style="color: var(--accent-gemini-basico); font-size: 1.15rem;">(100% Determinista)</span></h2>
+                        <p>16 de 16 ítems con consistencia perfecta (100%).</p>
                     </div>
                 </div>
                 <div class="chart-container doughnut-container">
@@ -239,8 +245,8 @@
             <div class="card">
                 <div class="card-header" style="justify-content: center; text-align: center;">
                     <div class="title-group">
-                        <h2>Perfil de Estabilidad: Qwen 2.5</h2>
-                        <p>Distribución de los 16 ítems según su nivel de determinismo.</p>
+                        <h2>Perfil de Estabilidad: Qwen 2.5 <span style="color: var(--accent-qwen); font-size: 1.15rem;">(95.6% Global · 68.8% Estable)</span></h2>
+                        <p>11 ítems deterministas (100%) y 5 con degradación semántica (80%-90%).</p>
                     </div>
                 </div>
                 <div class="chart-container doughnut-container">
@@ -251,8 +257,8 @@
             <div class="card">
                 <div class="card-header" style="justify-content: center; text-align: center;">
                     <div class="title-group">
-                        <h2>Perfil de Estabilidad: Qwen 2.5 Básico</h2>
-                        <p>Distribución de los 16 ítems según su nivel de determinismo.</p>
+                        <h2>Perfil de Estabilidad: Qwen 2.5 Básico <span style="color: var(--accent-qwen-basico); font-size: 1.15rem;">(96.9% Global · 68.8% Estable)</span></h2>
+                        <p>11 ítems deterministas (100%) y 5 con degradación semántica (90%).</p>
                     </div>
                 </div>
                 <div class="chart-container doughnut-container">
@@ -271,73 +277,75 @@
         
         // Data for Consistency Line Chart
         const geminiConsistency = [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0];
-        const geminiBasicoConsistency = [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 90.0, 100.0, 100.0, 100.0, 90.0, 100.0, 100.0, 100.0, 100.0, 100.0];
+        const geminiBasicoConsistency = [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0];
         const qwenConsistency = [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 90.0, 80.0, 100.0, 100.0, 100.0, 90.0, 100.0, 80.0, 100.0, 90.0];
         const qwenBasicoConsistency = [100.0, 90.0, 100.0, 90.0, 100.0, 100.0, 90.0, 100.0, 100.0, 90.0, 100.0, 100.0, 100.0, 90.0, 100.0, 100.0];
 
-        // 1. Line Chart: Consistency
+        // 1. Dot Plot con desplazamiento por columnas (Jitter / Dodged Dots como barras agrupadas)
+        // Usamos una escala lineal en X: cada ítem i tiene 4 posiciones discretas distribuidas en su grupo
+        const offsets = [-0.27, -0.09, 0.09, 0.27];
+        const toScatter = (arr, modelIdx) => arr.map((val, itemIdx) => ({ x: itemIdx + offsets[modelIdx], y: val }));
+
+        // Plugin personalizado para dibujar las líneas separadoras entre ítems
+        const itemSeparatorsPlugin = {
+            id: 'itemSeparators',
+            beforeDraw: (chart) => {
+                const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+                ctx.save();
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 1;
+                for (let i = 0; i < items.length - 1; i++) {
+                    const xPos = x.getPixelForValue(i + 0.5);
+                    ctx.beginPath();
+                    ctx.moveTo(xPos, top);
+                    ctx.lineTo(xPos, bottom);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+        };
+
         const ctxConsistency = document.getElementById('consistencyChart').getContext('2d');
         new Chart(ctxConsistency, {
-            type: 'line',
+            type: 'scatter',
+            plugins: [itemSeparatorsPlugin],
             data: {
-                labels: items,
                 datasets: [
                     {
                         label: 'Gemini 3.1 Flash Lite',
-                        data: geminiConsistency,
-                        borderColor: '#3b82f6',
-                        backgroundColor: 'rgba(59, 130, 246, 0.15)',
-                        borderWidth: 3,
-                        pointBackgroundColor: '#3b82f6',
-                        pointBorderColor: '#ffffff',
-                        pointBorderWidth: 2,
-                        pointRadius: 4,
-                        pointHoverRadius: 6,
-                        fill: false,
-                        tension: 0.3
+                        data: toScatter(geminiConsistency, 0),
+                        pointRadius: 6.5,
+                        pointHoverRadius: 8.5,
+                        backgroundColor: '#3b82f6',
+                        borderColor: '#ffffff',
+                        borderWidth: 1.5
                     },
                     {
                         label: 'Gemini 3.1 Flash (Básico)',
-                        data: geminiBasicoConsistency,
-                        borderColor: '#14b8a6',
-                        backgroundColor: 'rgba(20, 184, 166, 0.15)',
-                        borderWidth: 3,
-                        pointBackgroundColor: '#14b8a6',
-                        pointBorderColor: '#ffffff',
-                        pointBorderWidth: 2,
-                        pointRadius: 4,
-                        pointHoverRadius: 6,
-                        fill: false,
-                        tension: 0.3
+                        data: toScatter(geminiBasicoConsistency, 1),
+                        pointRadius: 6.5,
+                        pointHoverRadius: 8.5,
+                        backgroundColor: '#14b8a6',
+                        borderColor: '#ffffff',
+                        borderWidth: 1.5
                     },
                     {
                         label: 'Qwen2.5',
-                        data: qwenConsistency,
-                        borderColor: '#f59e0b',
-                        backgroundColor: 'rgba(245, 158, 11, 0.15)',
-                        borderWidth: 3,
-                        pointBackgroundColor: '#f59e0b',
-                        pointBorderColor: '#ffffff',
-                        pointBorderWidth: 2,
-                        pointRadius: 4,
-                        pointHoverRadius: 6,
-                        fill: false,
-                        tension: 0.3
+                        data: toScatter(qwenConsistency, 2),
+                        pointRadius: 6.5,
+                        pointHoverRadius: 8.5,
+                        backgroundColor: '#f59e0b',
+                        borderColor: '#ffffff',
+                        borderWidth: 1.5
                     },
-
                     {
                         label: 'Qwen 2.5 Básico',
-                        data: qwenBasicoConsistency,
-                        borderColor: '#8b5cf6',
-                        backgroundColor: 'rgba(139, 92, 246, 0.15)',
-                        borderWidth: 3,
-                        pointBackgroundColor: '#8b5cf6',
-                        pointBorderColor: '#ffffff',
-                        pointBorderWidth: 2,
-                        pointRadius: 4,
-                        pointHoverRadius: 6,
-                        fill: false,
-                        tension: 0.3
+                        data: toScatter(qwenBasicoConsistency, 3),
+                        pointRadius: 6.5,
+                        pointHoverRadius: 8.5,
+                        backgroundColor: '#8b5cf6',
+                        borderColor: '#ffffff',
+                        borderWidth: 1.5
                     }
                 ]
             },
@@ -353,6 +361,11 @@
                         padding: 12,
                         cornerRadius: 8,
                         callbacks: {
+                            title: function(itemsList) {
+                                const rawX = itemsList[0].parsed.x;
+                                const itemIdx = Math.round(rawX);
+                                return items[itemIdx] || '';
+                            },
                             label: function(context) {
                                 return ` ${context.dataset.label}: ${context.parsed.y}% Consistencia`;
                             }
@@ -362,10 +375,10 @@
                 scales: {
                     y: {
                         min: 60,
-                        max: 100,
+                        max: 105,
                         ticks: {
-                            stepSize: 20,
-                            callback: function(value) { return value + '%' },
+                            stepSize: 10,
+                            callback: function(value) { return value <= 100 ? value + '%' : ''; },
                             font: { weight: '500' }
                         },
                         grid: {
@@ -374,11 +387,28 @@
                         }
                     },
                     x: {
-                        grid: { display: false },
+                        type: 'linear',
+                        min: -0.5,
+                        max: items.length - 0.5,
+                        afterBuildTicks: function(scale) {
+                            // Generar ticks exactamente en 0, 1, 2, ..., 15 (uno por cada ítem)
+                            scale.ticks = items.map((_, i) => ({ value: i }));
+                        },
                         ticks: {
+                            autoSkip: false,
+                            callback: function(value) {
+                                const idx = Math.round(value);
+                                if (Math.abs(value - idx) < 0.05 && idx >= 0 && idx < items.length) {
+                                    return items[idx];
+                                }
+                                return '';
+                            },
                             font: { weight: '500' },
-                            maxRotation: 45,
-                            minRotation: 45
+                            maxRotation: 30,
+                            minRotation: 0
+                        },
+                        grid: {
+                            display: false
                         }
                     }
                 }
@@ -386,11 +416,12 @@
         });
 
         // Data for Doughnuts
-        // Categories: Estable/Determinista (Verde), Degradación Semántica (Ambar), Inestabilidad Crítica (Rojo)
-        const geminiPieData = [100.0, 0.0, 0.0, 0.0]; // 16 Estable, 0 Semantica, 0 Critica
-        const geminiBasicoPieData = [87.5, 12.5, 0.0, 0.0]; // 16 Estable, 0 Semantica, 0 Critica
-        const qwenPieData = [68.8, 18.8, 12.5, 0.0];   // 11 Estable, 5 Semantica, 0 Critica
-        const qwenBasicoPieData = [68.8, 31.2, 0.0, 0.0]; // 11 Estable, 5 Semantica, 0 Critica
+        // Categories: Estable/Determinista (Verde: 100%), Degradación Semántica (Ámbar: >=80%), Inestabilidad Crítica (Rojo: <80%)
+        // 16 ítems evaluados en 10 iteraciones
+        const geminiPieData = [16, 0, 0];        // 16 Estable (100.0%), 0 Semántica, 0 Crítica
+        const geminiBasicoPieData = [16, 0, 0];  // 16 Estable (100.0%), 0 Semántica, 0 Crítica
+        const qwenPieData = [11, 5, 0];          // 11 Estable (68.8%), 5 Semántica (31.2%), 0 Crítica (0.0%)
+        const qwenBasicoPieData = [11, 5, 0];    // 11 Estable (68.8%), 5 Semántica (31.2%), 0 Crítica (0.0%)
         const pieLabels = ['Determinismo Estable', 'Degradación Semántica', 'Inestabilidad Crítica'];
         const pieColors = ['#10b981', '#f59e0b', '#ef4444'];
 

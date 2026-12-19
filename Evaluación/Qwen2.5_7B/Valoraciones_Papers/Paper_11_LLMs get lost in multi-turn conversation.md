@@ -82,8 +82,8 @@
 **Ítem 14. Crowdsourcing & Human Subjects**
 - **Valoración Auditor:** N/A
 - **Justificación Auditor:** "The paper relies on a fully automated simulation environment using LLMs as agents, judges, and strategy classifiers. While the 'human_subjects_extraction' section notes manual inspection and validation of shards, these tasks were performed by the authors as part of the research process rather than through crowdsourcing..."
-- **Mi Valoración:** Medianamente correcto
-- **Mi Justificación:** La deducción es acertada al constatar que la inspección manual fue realizada por los propios autores y no mediante recolectores subcontratados. Sin embargo, la herramienta expone el nombre de una variable interna del sistema ("human_subjects_extraction") en su texto de salida, rompiendo el formato de la justificación (prompt leakage).
+- **Mi Valoración:** Incorrecto
+- **Mi Justificación:** Fallo doble: el auditor justifica su respuesta exponiendo variables internas del backend ("human_subjects_extraction") en la salida, lo que constituye prompt leakage inaceptable en un informe de auditoría final. Adicionalmente, la conclusión de que la inspección manual de los autores equivale a crowdsourcing formalizado es incorrecta.
 
 **Ítem 15. IRB Approvals**
 - **Valoración Auditor:** N/A
@@ -94,5 +94,5 @@
 **Ítem 16. Declaration of LLM Usage**
 - **Valoración Auditor:** Yes
 - **Justificación Auditor:** "The methodology relies on a semi-automated sharding pipeline and a multi-agent simulation environment.' Furthermore, the 'llm_usage_extraction' section details that LLMs are used as a judge, user simulator, strategy classifier, answer extractor, and for the sharding process itself."
-- **Mi Valoración:** Medianamente correcto
-- **Mi Justificación:** Extrae correctamente los múltiples usos de los modelos de lenguaje como motor metodológico central (jueces, simuladores, clasificadores). No obstante, vuelve a incurrir en una fuga de instrucciones al filtrar una variable interna del sistema ("llm_usage_extraction") en la redacción de su justificación.
+- **Mi Valoración:** Incorrecto
+- **Mi Justificación:** Fallo doble: la extracción de los usos de LLMs como motor metodológico es parcialmente correcta, pero el auditor vuelve a exponer una variable interna del sistema ("llm_usage_extraction") directamente en la justificación del informe, lo que constituye una fuga de prompt del backend inaceptable.

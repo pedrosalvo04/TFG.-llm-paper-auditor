@@ -1182,7 +1182,9 @@
 
 - **Mi Valoración:** Correcto
 
-- **Mi Justificación:** Muestra solidez cronológica y temática, comprobando que la creación de las GANs (2014) no se apoyó en Modelos Extensos de Lenguaje ajenos para desarrollar la metodología. valuación del Paper 7: Gated Attention for Large Language Models (Modelo: Qwen 2.5)
+- **Mi Justificación:** Muestra solidez cronológica y temática, comprobando que la creación de las GANs (2014) no se apoyó en Modelos Extensos de Lenguaje ajenos para desarrollar la metodología.
+
+# Paper 7: Gated Attention for Large Language Models (Modelo: Qwen 2.5)
 
 
 
@@ -3879,7 +3881,8 @@
 - **Paper 3: OLMo**: 11.0 / 16 puntos -> **6.88 / 10**
 - **Paper 4: Attention Is All You Need**: 10.0 / 16 puntos -> **6.25 / 10**
 - **Paper 5: Deep Residual Learning for Image Recognition**: 11.5 / 16 puntos -> **7.19 / 10**
-- **Paper 6: Generative Adversarial Nets**: 19.5 / 32 puntos -> **6.09 / 10**
+- **Paper 6: Generative Adversarial Nets**: 11.5 / 16 puntos -> **7.19 / 10**
+- **Paper 7: Gated Attention for Large Language Models**: 8.0 / 16 puntos -> **5.00 / 10**
 - **Paper 8: LLaDA Large Language Diffusion Models**: 6.0 / 16 puntos -> **3.75 / 10**
 - **Paper 9: Logical reasoning in latent activation spaces**: 8.5 / 16 puntos -> **5.31 / 10**
 - **Paper 10: OLMo 2**: 15.5 / 16 puntos -> **9.69 / 10**
@@ -3894,4 +3897,4 @@
 - **Paper 19: Jamba**: 11.5 / 16 puntos -> **7.19 / 10**
 - **Paper 20: Chameleon**: 13.5 / 16 puntos -> **8.44 / 10**
 
-**Nota Media Global:** 6.92 / 10
+**Nota Media Global:** 6.88 / 10

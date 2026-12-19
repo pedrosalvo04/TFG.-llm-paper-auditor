@@ -28,8 +28,8 @@
 **Ítem 5. Open Access to Data and Code**
 - **Valoración Auditor:** Yes
 - **Justificación Auditor:** "The paper states, 'To promote the development of the open-source community and industry ecosystem, we have made the model weights of DeepSeek-R1 and DeepSeek-R1-Zero publicly available on HuggingFace. In addition, we release DeepSeek-R1-Distill-Qwen-1.5B... Furthermore, the paper provides a link to the fundamental model inference code on GitHub: 'https://github.com/deepseek-ai/DeepSeek-V3' and detailed usage guidelines. These actions demonstrate that the authors have made significant efforts to ensure open access to their original code and model weights."
-- **Mi Valoración:** Medianamente correcto
-- **Mi Justificación:** La herramienta acierta el veredicto en este ítem al extraer correctamente la cita y los enlaces directos a GitHub y HuggingFace. Sin embargo, incurre en una contradicción lógica absoluta con su propio dictamen del ítem 4, donde acababa de penalizar al paper afirmando rotundamente que esos mismos enlaces no existían.
+- **Mi Valoración:** Incorrecto
+- **Mi Justificación:** Incoherencia lógica crítica en la auditoría. Aunque la cita y los enlaces a GitHub y HuggingFace son reales, el modelo incurre en una contradicción total con su veredicto del ítem 4, donde acaba de suspender al paper asegurando textualmente que esos mismos enlaces no existían. Una auditoría no puede emitir dictámenes opuestos sobre el mismo hecho documental.
 
 **Ítem 6. Experimental Setting / Details**
 - **Valoración Auditor:** Yes
@@ -82,8 +82,8 @@
 **Ítem 14. Crowdsourcing & Human Subjects**
 - **Valoración Auditor:** No
 - **Justificación Auditor:** "The paper does not mention any use of crowdsourcing or conducting research with human subjects. There is no indication that the authors hired or compensated human workers to collect or label new data. The work appears to be based on reinforcement learning techniques and model training, without involving direct human interaction beyond the standard usage of existing datasets."
-- **Mi Valoración:** Medianamente correcto
-- **Mi Justificación:** El fundamento de la decisión es correcto: la fase RL del modelo prescinde de anotadores humanos nuevos, optando por validadores automatizados in-silico. Sin embargo, al certificar que este requerimiento no se llevó a cabo por la propia naturaleza del algoritmo de RL ("without involving direct human interaction"), debió catalogar el ítem como exento mediante la opción "N/A", y no penalizando al estudio con un "No".
+- **Mi Valoración:** Incorrecto
+- **Mi Justificación:** Fallo de clasificación. El auditor emitió "No" (penalizando al paper) cuando la ausencia de crowdsourcing en un trabajo de RL debería categorizarse como "N/A" (no aplica). Penalizar al paper por no usar crowdsourcing cuando la metodología es puramente computacional es un error de aplicación de la norma.
 
 **Ítem 15. IRB Approvals**
 - **Valoración Auditor:** N/A
@@ -94,5 +94,5 @@
 **Ítem 16. Declaration of LLM Usage**
 - **Valoración Auditor:** Yes
 - **Justificación Auditor:** "The paper describes the usage of LLMs as a core component in the methodology. Specifically, it mentions 'Large-scale RL training on DeepSeek-V3-Base' (llm_usage_extraction). This indicates that LLMs are an important and original part of the core methods used in this research."
-- **Mi Valoración:** Medianamente correcto
-- **Mi Justificación:** Acierta en identificar a DeepSeek-V3-Base como el modelo pilar utilizado metodológicamente para el entrenamiento a gran escala. No obstante, padece otra instancia de fuga de formato inyectando texto procesal interno del backend en la justificación: "(llm_usage_extraction)", restándole profesionalidad a la redacción de la auditoría.
+- **Mi Valoración:** Incorrecto
+- **Mi Justificación:** Fallo de formato crítico. Aunque la identificación de DeepSeek-V3-Base como motor de entrenamiento es correcta, el auditor inyecta texto procesal interno del backend directamente en la justificación del informe ("(llm_usage_extraction)"), lo que constituye una fuga de prompt inaceptable que invalida la profesionalidad del informe de auditoría.
