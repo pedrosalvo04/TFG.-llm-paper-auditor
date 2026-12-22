@@ -23,22 +23,22 @@
 
 | # | Item del Checklist | Respuesta | Evidencia / Justificación |
 |---|--------------------|-----------|---------------------------|
-| 1 | Claims | 🟢 Yes | Se menciona explícitamente la evaluación del modelo LLaDA contra modelos ARM en múltiples benchmarks y tareas. |
-| 2 | Limitations | 🟢 Yes | Se menciona en B.7 que los resultados son comparados con LLaMA3 8B Base, un modelo ARM, pero se reconoce que el rendimiento puede variar dependiendo de la implementación y optimización. |
-| 3 | Theory, Assumptions & Proofs | 🟢 Yes | Se discute la eficiencia de LLaDA en comparación con modelos ARM y se presentan resultados que respaldan estas afirmaciones teóricas. |
-| 4 | Experimental Result Reproducibility | 🟢 Yes | Se menciona el uso del framework lm-evaluationharness para evaluar la mayoría de las métricas, lo que sugiere un enfoque reproducible. |
-| 5 | Open Access to Data and Code | 🔴 No | No se proporciona información sobre la disponibilidad del código fuente o de los datos utilizados en el paper. |
-| 6 | Experimental Setting / Details | 🟢 Yes | Se detalla la configuración del hardware, el uso del framework lm-evaluationharness y la implementación de diferentes métricas. |
-| 7 | Experiment Statistical Significance | 🟢 Yes | Se presentan comparaciones detalladas en tablas y gráficos que muestran el rendimiento de ambos tipos de modelos. |
-| 8 | Experiments Compute Resource | 🟢 Yes | Se menciona la utilización de GPUs A100-80GB y se detalla la comparación entre diferentes tamaños de modelo (1B y 8B). |
-| 9 | Code of Ethics | 🔴 No | No se proporciona información sobre la conformidad con códigos éticos en el desarrollo y evaluación de los modelos. |
-| 10 | Broader Impacts | 🟢 Yes | Se menciona que los hallazgos abren nuevas vías para explorar parámetros probables en NLP con aplicaciones potenciales en IA conversacional, generación de código y tareas de razonamiento complejo. |
-| 11 | Safeguards | 🔴 No | No se proporciona información sobre prácticas de seguridad y privacidad de datos en el desarrollo y evaluación de los modelos. |
-| 12 | Licenses | 🔴 No | No se proporciona información sobre las licencias asociadas con el código fuente o los datos utilizados en el estudio. |
-| 13 | Assets | 🟢 Yes | Se menciona la utilización de lm-evaluationharness y se proporcionan detalles sobre la implementación de diferentes métricas. |
-| 14 | Crowdsourcing & Human Subjects | 🔴 No | No se proporciona información sobre la utilización de datos o métodos que involucren a sujetos humanos. |
-| 15 | IRB Approvals | 🔴 No | No se proporciona información sobre la conformidad con procedimientos éticos y aprobaciones de IRB. |
-| 16 | Declaration of LLM Usage | 🟢 Yes | Se menciona en B.1 que se utilizó LLaMA3 8B Base como base para evaluar el rendimiento del modelo LLaDA. |
+| 1 | Claims | 🟢 Yes | The evaluation of the LLaDA model against ARM models across multiple benchmarks and tasks is explicitly mentioned. |
+| 2 | Limitations | 🟢 Yes | It is mentioned in B.7 that the results are compared with LLaMA3 8B Base, an ARM model, but it is acknowledged that performance may vary depending on implementation and optimization. |
+| 3 | Theory, Assumptions & Proofs | 🟢 Yes | The efficiency of LLaDA compared to ARM models is discussed, and results supporting these theoretical claims are presented. |
+| 4 | Experimental Result Reproducibility | 🟢 Yes | The use of the lm-evaluationharness framework to evaluate most metrics is mentioned, which suggests a reproducible approach. |
+| 5 | Open Access to Data and Code | 🔴 No | No information is provided on the availability of the source code or data used in the paper. |
+| 6 | Experimental Setting / Details | 🟢 Yes | The hardware configuration, the use of the lm-evaluationharness framework, and the implementation of different metrics are detailed. |
+| 7 | Experiment Statistical Significance | 🟢 Yes | Detailed comparisons are presented in tables and charts showing the performance of both types of models. |
+| 8 | Experiments Compute Resource | 🟢 Yes | The use of A100-80GB GPUs is mentioned, and the comparison between different model sizes (1B and 8B) is detailed. |
+| 9 | Code of Ethics | 🔴 No | No information is provided on compliance with ethical codes in the development and evaluation of the models. |
+| 10 | Broader Impacts | 🟢 Yes | It is mentioned that the findings open new avenues to explore probable parameters in NLP with potential applications in conversational AI, code generation, and complex reasoning tasks. |
+| 11 | Safeguards | 🔴 No | No information is provided on safety and data privacy practices in the development and evaluation of the models. |
+| 12 | Licenses | 🔴 No | No information is provided on the licenses associated with the source code or data used in the study. |
+| 13 | Assets | 🟢 Yes | The use of lm-evaluationharness is mentioned, and details are provided on the implementation of different metrics. |
+| 14 | Crowdsourcing & Human Subjects | 🔴 No | No information is provided on the use of data or methods involving human subjects. |
+| 15 | IRB Approvals | 🔴 No | No information is provided on compliance with ethical procedures and IRB approvals. |
+| 16 | Declaration of LLM Usage | 🟢 Yes | It is mentioned in B.1 that LLaMA3 8B Base was used as a baseline to evaluate the performance of the LLaDA model. |
 
 ---
 
@@ -47,52 +47,52 @@
 Esta sección consolida la base de datos técnica extraída y validada del artículo científico durante la auditoría.
 
 ### Hiperparámetros
-El paper no proporciona detalles específicos sobre los hiperparámetros utilizados en la implementación de LLaDA y LLaMA3.
+The paper does not provide specific details about the hyperparameters used in the implementation of LLaDA and LLaMA3.
 
 ### Hardware & Compute
-Se utiliza hardware específico como GPUs A100-80GB para evaluar el rendimiento del modelo.
+Specific hardware such as A100-80GB GPUs is used to evaluate the model's performance.
 
 ### Arquitectura del Modelo
-LLaDA se describe como un modelo basado en difusión, mientras que los modelos ARM son autoregresivos.
+LLaDA is described as a diffusion-based model, whereas ARM models are autoregressive.
 
 ### Dataset & Datos
-Los datos utilizados incluyen múltiples benchmarks y tareas de lenguaje natural.
+The data used includes multiple benchmarks and natural language tasks.
 
 ### Código & Repositorio
-El paper no menciona la disponibilidad del código fuente o el acceso a los datos utilizados.
+The paper does not mention the availability of the source code or access to the data used.
 
 ### Estadística & Rigor Científico
-Se presentan comparaciones estadísticas entre modelos ARM y LLaDA en varios benchmarks.
+Statistical comparisons between ARM models and LLaDA are presented across various benchmarks.
 
 ### Comparativa con Baselines
-Se compara el rendimiento de LLaDA con modelos ARM en múltiples tareas y benchmarks.
+The performance of LLaDA is compared with ARM models across multiple tasks and benchmarks.
 
 ### Teoría & Demostraciones
-El paper discute teorías sobre la eficiencia computacional y las capacidades del modelo LLaDA.
+The paper discusses theories on computational efficiency and the capabilities of the LLaDA model.
 
 ### Software & Versiones
-No se proporcionan detalles específicos sobre las versiones de software utilizadas.
+No specific details are provided about the software versions used.
 
 ### Análisis de Limitaciones
-Se reconocen limitaciones en el hardware utilizado para evaluar la eficiencia del modelo, lo que puede no ser generalizable a otros entornos.
+Limitations are acknowledged in the hardware used to evaluate the model's efficiency, which may not be generalizable to other environments.
 
 ### Licencias detectadas
-El paper no menciona la disponibilidad de licencias para el código fuente o los datos utilizados.
+The paper does not mention the availability of licenses for the source code or data used.
 
 ### Impacto Social (Broader Impacts)
-Se discuten las implicaciones más allá del rendimiento técnico, como la eficiencia computacional y el potencial para explorar paradigmas alternativos en NLP.
+Implications beyond technical performance are discussed, such as computational efficiency and the potential to explore alternative paradigms in NLP.
 
 ### Declaración de uso de LLMs
-El paper menciona explícitamente el uso de modelos LLaMA3 para evaluar el modelo LLaDA.
+The paper explicitly mentions the use of LLaMA3 models to evaluate the LLaDA model.
 
 ### Sujetos Humanos & Crowdsourcing
-No se mencionan datos o métodos que involucren a sujetos humanos.
+No data or methods involving human subjects are mentioned.
 
 ---
 
 ## 🧠 Razonamiento de Consolidación (CoT)
 
-> El proceso de pensamiento general implica una evaluación comparativa entre modelos autoregresivos y basados en difusión, con énfasis en la eficiencia computacional y las capacidades lingüísticas.
+> The general thought process involves a comparative evaluation between autoregressive and diffusion-based models, with an emphasis on computational efficiency and linguistic capabilities.
 
 ### 📍 Secciones Identificadas del Paper
 - `B.1`

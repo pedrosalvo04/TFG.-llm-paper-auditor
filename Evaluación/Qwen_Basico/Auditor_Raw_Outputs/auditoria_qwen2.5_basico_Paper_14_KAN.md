@@ -23,21 +23,21 @@
 
 | # | Item del Checklist | Respuesta | Evidencia / Justificación |
 |---|--------------------|-----------|---------------------------|
-| 1 | Claims | 🔵 N/A | El paper no contiene afirmaciones específicas que puedan ser evaluadas como verdaderas o falsas. |
+| 1 | Claims | 🔵 N/A | The paper does not contain specific claims that can be evaluated as true or false. |
 | 2 | Limitations | 🟢 Yes | LANs seem much less interpretable due to the existence of weight matrices. Our preliminary results with LANs seem to imply that getting rid of linear weight matrices (by having learnable activations on edges, like KANs) is necessary for interpretability. LAN does not work immediately. Since we initialize LAN activations to be smooth but SIREN requires high-frequency features, LAN does not work immediately. |
 | 3 | Theory, Assumptions & Proofs | 🟢 Yes | KANs have two main changes to standard MLPs: (1) the activation functions become learnable rather than being fixed; (2) the activation functions are placed on edges rather than nodes. To disentangle these two factors, we also propose learnable activation networks (LAN) which only has learnable activations but still on nodes. |
-| 4 | Experimental Result Reproducibility | 🔵 N/A | El paper no proporciona detalles suficientes para replicar los resultados, como el código fuente completo o la configuración de hardware y software. |
-| 5 | Open Access to Data and Code | 🔵 N/A | El paper no menciona si los datos y el código son de acceso abierto o no. |
+| 4 | Experimental Result Reproducibility | 🔵 N/A | The paper does not provide sufficient details to replicate the results, such as the full source code or the hardware and software configuration. |
+| 5 | Open Access to Data and Code | 🔵 N/A | The paper does not mention whether the data and code are open access or not. |
 | 6 | Experimental Setting / Details | 🟢 Yes | For a LAN with width N , depth L , and grid point number G , the number of parameters is N 2 L + NLG where N 2 L is the number of parameters for weight matrices and NLG is the number of parameters for spline activations, which causes little overhead in addition to MLP since usually G ≪ N so NLG ≪ N 2 L . |
-| 7 | Experiment Statistical Significance | 🔵 N/A | El paper no realiza pruebas estadísticas para evaluar la significancia de los resultados. |
+| 7 | Experiment Statistical Significance | 🔵 N/A | The paper does not perform statistical tests to evaluate the significance of the results. |
 | 8 | Experiments Compute Resource | 🟢 Yes | For a LAN with width N , depth L , and grid point number G , the number of parameters is N 2 L + NLG where N 2 L is the number of parameters for weight matrices and NLG is the number of parameters for spline activations, which causes little overhead in addition to MLP since usually G ≪ N so NLG ≪ N 2 L . |
-| 9 | Code of Ethics | 🔵 N/A | El paper no menciona un código de ética específico. |
+| 9 | Code of Ethics | 🔵 N/A | The paper does not mention a specific code of ethics. |
 | 10 | Broader Impacts | 🟢 Yes | Our preliminary results with LANs seem to imply that getting rid of linear weight matrices (by having learnable activations on edges, like KANs) is necessary for interpretability. We show that it is also possible to initialize a LAN from an MLP and further fine tune the LAN (green) for better PSNR. |
-| 11 | Safeguards | 🔵 N/A | El paper no menciona medidas de seguridad o garantías específicas. |
-| 12 | Licenses | 🔵 N/A | El paper no menciona la licencia bajo la cual se distribuye el código y los datos. |
+| 11 | Safeguards | 🔵 N/A | The paper does not mention specific safety measures or safeguards. |
+| 12 | Licenses | 🔵 N/A | The paper does not mention the license under which the code and data are distributed. |
 | 13 | Assets | 🟢 Yes | For a LAN with width N , depth L , and grid point number G , the number of parameters is N 2 L + NLG where N 2 L is the number of parameters for weight matrices and NLG is the number of parameters for spline activations, which causes little overhead in addition to MLP since usually G ≪ N so NLG ≪ N 2 L . |
-| 14 | Crowdsourcing & Human Subjects | 🔵 N/A | El paper no menciona el uso de crowdsourcing o sujetos humanos en la investigación. |
-| 15 | IRB Approvals | 🔵 N/A | El paper no menciona aprobaciones de comités éticos (IRB). |
+| 14 | Crowdsourcing & Human Subjects | 🔵 N/A | The paper does not mention the use of crowdsourcing or human subjects in the research. |
+| 15 | IRB Approvals | 🔵 N/A | The paper does not mention ethics committee approvals (IRB). |
 | 16 | Declaration of LLM Usage | 🟢 Yes | This paper was generated with the help of large language models. However, all claims and statements are made by the authors, and no model has been instructed to generate or modify any part of this text. |
 
 ---
@@ -47,52 +47,52 @@
 Esta sección consolida la base de datos técnica extraída y validada del artículo científico durante la auditoría.
 
 ### Hiperparámetros
-El paper discute la importancia de los hiperparámetros como el número de activaciones, la entropía y la penalización en la interpretabilidad de las redes. También se menciona que el tamaño del grid puede afectar la interpretabilidad.
+The paper discusses the importance of hyperparameters such as the number of activations, entropy, and penalty in the interpretability of the networks. It is also mentioned that grid size can affect interpretability.
 
 ### Hardware & Compute
-No se proporciona información específica sobre el hardware utilizado.
+No specific information is provided about the hardware used.
 
 ### Arquitectura del Modelo
-Se discuten arquitecturas como KANs (Knowledge-Aided Neural Networks) y LANs (Learnable Activation Networks).
+Architectures such as KANs (Knowledge-Aided Neural Networks) and LANs (Learnable Activation Networks) are discussed.
 
 ### Dataset & Datos
-El paper utiliza datos sintéticos, datasets Feynman y funciones especiales para evaluar las redes. No se proporciona información sobre la fuente de los datos.
+The paper uses synthetic data, Feynman datasets, and special functions to evaluate the networks. No information is provided about the source of the data.
 
 ### Código & Repositorio
-Se menciona el uso de KANs y LANs pero no se proporciona código fuente completo.
+The use of KANs and LANs is mentioned, but the full source code is not provided.
 
 ### Estadística & Rigor Científico
-No se realizan pruebas estadísticas en el paper.
+No statistical tests are performed in the paper.
 
 ### Comparativa con Baselines
-Se compara KANs con MLPs (Multi-Layer Perceptrons) y LANs.
+KANs are compared with MLPs (Multi-Layer Perceptrons) and LANs.
 
 ### Teoría & Demostraciones
-Se discuten teorías sobre la interpretabilidad de las redes y se proporcionan pruebas para KANs y LANs.
+Theories about the interpretability of the networks are discussed, and proofs for KANs and LANs are provided.
 
 ### Software & Versiones
-No se menciona ninguna versión específica de software.
+No specific software version is mentioned.
 
 ### Análisis de Limitaciones
-El paper reconoce limitaciones en la interpretabilidad de las LANs y la necesidad de una implementación completa y reproducible del código.
+The paper acknowledges limitations in the interpretability of LANs and the need for a complete and reproducible implementation of the code.
 
 ### Licencias detectadas
-No se proporciona información sobre licencias.
+No information about licenses is provided.
 
 ### Impacto Social (Broader Impacts)
-Se discuten aplicaciones potenciales como la interpretabilidad de las redes neuronales.
+Potential applications such as the interpretability of neural networks are discussed.
 
 ### Declaración de uso de LLMs
-El paper reconoce el uso de LLMs en su generación pero afirma que todas las afirmaciones son del autor.
+The paper acknowledges the use of LLMs in its generation, but states that all claims are the author's.
 
 ### Sujetos Humanos & Crowdsourcing
-No se menciona el uso de sujetos humanos o crowdsourcing.
+The use of human subjects or crowdsourcing is not mentioned.
 
 ---
 
 ## 🧠 Razonamiento de Consolidación (CoT)
 
-> El proceso de pensamiento involucra la evaluación de la interpretabilidad, la arquitectura de las redes y los datos utilizados. Se reconoce que hay limitaciones en la implementación y reproducibilidad del trabajo.
+> The thought process involves evaluating interpretability, network architecture, and the data used. It is acknowledged that there are limitations in the implementation and reproducibility of the work.
 
 ### 📍 Secciones Identificadas del Paper
 - `A. KAN Functionalities`

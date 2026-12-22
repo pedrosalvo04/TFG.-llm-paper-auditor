@@ -816,7 +816,7 @@
 - **Mi Justificación:** Identifica correctamente las debilidades del sistema SAE mencionadas en la Sección 5. Señala problemas como "Polysemy, Contextual instability, Overly low-level features".
 
 **Ítem 3. Theory, Assumptions & Proofs**
-- **Valoración Auditor:** Incorrecto
+- **Valoración Auditor:** Yes
 - **Justificación Auditor:** The paper defines the logical framework in Section 3.3 and Appendix D, specifically stating: 'AR computes L ∪ { C ∗ 1 , . . . , C ∗ m }'
 - **Mi Valoración:** Incorrecto
 - **Mi Justificación:** Falso positivo persistente. Confunde ecuaciones de métrica heurística computacional con pruebas matemáticas y teoremas formales. Vuelve a confundir la formulación matemática de un método empírico con las demostraciones teóricas que pide NeurIPS. Debió ser "N/A".

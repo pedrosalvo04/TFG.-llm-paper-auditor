@@ -286,7 +286,7 @@
                         <span>Baseline Qwen2.5</span>
                     </div>
                     <div class="legend-item">
-                        <div class="legend-color" style="background-color: transparent; border: 2px dashed #8b5cf6;"></div>
+                        <div class="legend-color" style="background-color: rgba(139, 92, 246, 0.5);"></div>
                         <span>Longitud (Caracteres)</span>
                     </div>
                 </div>
@@ -350,7 +350,7 @@
         const qwenDet = [824.72, 429.13, 382.21, 388.24, 343.43, 333.29, 350.54, 349.41, 332.65, 329.93];
         const detLabels = Array.from({length: 10}, (_, i) => `Iter ${i}`);
 
-        // --- Gráfico 1: Varianza (Líneas) ---
+        // --- Gráfico 1: Varianza (Puntos discretos por paper) ---
         const ctxVariance = document.getElementById('varianceChart').getContext('2d');
         new Chart(ctxVariance, {
             type: 'line',
@@ -361,56 +361,71 @@
                         label: 'Gemini (Segundos)',
                         data: geminiRaw,
                         borderColor: '#3b82f6',
-                        backgroundColor: 'transparent',
+                        backgroundColor: '#3b82f6',
                         pointBackgroundColor: '#3b82f6',
+                        pointBorderColor: '#2563eb',
+                        showLine: false,
                         fill: false,
-                        tension: 0.3,
-                        borderWidth: 2
+                        pointRadius: 5,
+                        pointHoverRadius: 8,
+                        borderWidth: 1.5,
+                        order: 1
                     },
                     {
                         label: 'Qwen2.5 (Segundos)',
                         data: qwenRaw,
                         borderColor: '#f59e0b',
-                        backgroundColor: 'transparent',
+                        backgroundColor: '#f59e0b',
                         pointBackgroundColor: '#f59e0b',
+                        pointBorderColor: '#d97706',
+                        showLine: false,
                         fill: false,
-                        tension: 0.3,
-                        borderWidth: 2,
-                        yAxisID: 'y'
+                        pointRadius: 5,
+                        pointHoverRadius: 8,
+                        borderWidth: 1.5,
+                        yAxisID: 'y',
+                        order: 1
                     },
                     {
                         label: 'Baseline Gemini (Segundos)',
                         data: baselineRaw,
                         borderColor: '#ef4444',
-                        backgroundColor: 'transparent',
+                        backgroundColor: '#ef4444',
                         pointBackgroundColor: '#ef4444',
+                        pointBorderColor: '#dc2626',
+                        showLine: false,
                         fill: false,
-                        tension: 0.3,
-                        borderWidth: 2,
-                        yAxisID: 'y'
+                        pointRadius: 5,
+                        pointHoverRadius: 8,
+                        borderWidth: 1.5,
+                        yAxisID: 'y',
+                        order: 1
                     },
                     {
                         label: 'Baseline Qwen2.5 (Segundos)',
                         data: baselineQwenRaw,
                         borderColor: '#14b8a6',
-                        backgroundColor: 'transparent',
+                        backgroundColor: '#14b8a6',
                         pointBackgroundColor: '#14b8a6',
+                        pointBorderColor: '#0d9488',
+                        showLine: false,
                         fill: false,
-                        tension: 0.3,
-                        borderWidth: 2,
-                        yAxisID: 'y'
+                        pointRadius: 5,
+                        pointHoverRadius: 8,
+                        borderWidth: 1.5,
+                        yAxisID: 'y',
+                        order: 1
                     },
                     {
+                        type: 'bar',
                         label: 'Longitud (Caracteres)',
                         data: charsRaw,
-                        borderColor: '#8b5cf6', // Purpura
-                        backgroundColor: 'transparent',
-                        pointBackgroundColor: '#8b5cf6',
-                        borderDash: [5, 5],
-                        fill: false,
-                        tension: 0.3,
-                        borderWidth: 2,
-                        yAxisID: 'y1'
+                        backgroundColor: 'rgba(139, 92, 246, 0.5)',
+                        borderColor: 'rgba(139, 92, 246, 0.5)',
+                        borderWidth: 0,
+                        borderRadius: 4,
+                        yAxisID: 'y1',
+                        order: 2
                     }
                 ]
             },

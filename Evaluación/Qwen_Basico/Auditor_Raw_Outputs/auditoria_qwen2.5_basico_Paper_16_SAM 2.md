@@ -23,22 +23,22 @@
 
 | # | Item del Checklist | Respuesta | Evidencia / Justificación |
 |---|--------------------|-----------|---------------------------|
-| 1 | Claims | 🔵 N/A | No se hace ninguna afirmación específica en el resumen sobre la validez o precisión de los datos. |
-| 2 | Limitations | 🔵 N/A | No se mencionan limitaciones específicas del dataset. |
-| 3 | Theory, Assumptions & Proofs | 🔵 N/A | No hay teorías, supuestos o pruebas matemáticas presentadas en el resumen. |
-| 4 | Experimental Result Reproducibility | 🔵 N/A | No se menciona la reproducibilidad de los resultados experimentales. |
+| 1 | Claims | 🔵 N/A | No specific claim is made in the summary about the validity or accuracy of the data. |
+| 2 | Limitations | 🔵 N/A | No specific limitations of the dataset are mentioned. |
+| 3 | Theory, Assumptions & Proofs | 🔵 N/A | No theories, assumptions, or mathematical proofs are presented in the summary. |
+| 4 | Experimental Result Reproducibility | 🔵 N/A | Reproducibility of experimental results is not mentioned. |
 | 5 | Open Access to Data and Code | 🟢 Yes | The SA-V dataset is released under a permissive CC by 4.0 license. |
-| 6 | Experimental Setting / Details | 🔵 N/A | No se proporcionan detalles específicos del entorno experimental en el resumen. |
-| 7 | Experiment Statistical Significance | 🔵 N/A | No se menciona la significancia estadística de los experimentos. |
-| 8 | Experiments Compute Resource | 🔵 N/A | No se mencionan recursos computacionales utilizados en los experimentos. |
+| 6 | Experimental Setting / Details | 🔵 N/A | No specific details of the experimental setting are provided in the summary. |
+| 7 | Experiment Statistical Significance | 🔵 N/A | Statistical significance of the experiments is not mentioned. |
+| 8 | Experiments Compute Resource | 🔵 N/A | Computational resources used in the experiments are not mentioned. |
 | 9 | Code of Ethics | 🟢 Yes | The SA-V dataset is released under a permissive CC by 4.0 license. |
-| 10 | Broader Impacts | 🔵 N/A | No se discuten los impactos más amplios del dataset en el resumen. |
-| 11 | Safeguards | 🔵 N/A | No se mencionan medidas de seguridad o protección para los datos o las personas involucradas. |
+| 10 | Broader Impacts | 🔵 N/A | Broader impacts of the dataset are not discussed in the summary. |
+| 11 | Safeguards | 🔵 N/A | No safety or protection measures for the data or people involved are mentioned. |
 | 12 | Licenses | 🟢 Yes | The SA-V dataset is released under a permissive CC by 4.0 license. |
-| 13 | Assets | 🔵 N/A | No se mencionan activos específicos en el resumen. |
-| 14 | Crowdsourcing & Human Subjects | 🔵 N/A | No se menciona la utilización de crowdsourcing o sujetos humanos en el resumen. |
-| 15 | IRB Approvals | 🔵 N/A | No se mencionan aprobaciones de comités éticos en el resumen. |
-| 16 | Declaration of LLM Usage | 🟢 Yes | Se menciona que la información fue extraída usando un modelo de lenguaje basado en modelos de inteligencia artificial, lo cual implica el uso de LLMs. |
+| 13 | Assets | 🔵 N/A | No specific assets are mentioned in the summary. |
+| 14 | Crowdsourcing & Human Subjects | 🔵 N/A | The use of crowdsourcing or human subjects is not mentioned in the summary. |
+| 15 | IRB Approvals | 🔵 N/A | Ethics committee approvals are not mentioned in the summary. |
+| 16 | Declaration of LLM Usage | 🟢 Yes | It is mentioned that the information was extracted using a language model based on artificial intelligence models, which implies the use of LLMs. |
 
 ---
 
@@ -47,19 +47,19 @@
 Esta sección consolida la base de datos técnica extraída y validada del artículo científico durante la auditoría.
 
 ### Dataset & Datos
-El dataset SA-V está liberado bajo una licencia CC by 4.0.
+The SA-V dataset is released under a CC by 4.0 license.
 
 ### Licencias detectadas
 CC by 4.0
 
 ### Declaración de uso de LLMs
-Se utilizó un modelo de lenguaje basado en modelos de inteligencia artificial para extraer la información.
+A language model based on artificial intelligence models was used to extract the information.
 
 ---
 
 ## 🧠 Razonamiento de Consolidación (CoT)
 
-> El proceso de pensamiento involucró analizar el resumen del dataset SA-V y determinar si se cumplían los criterios proporcionados. Se identificaron las afirmaciones, limitaciones, teorías, etc., y se justificó cada respuesta con citas o explicaciones basadas en el contenido del resumen.
+> The thought process involved analyzing the summary of the SA-V dataset and determining whether the provided criteria were met. Claims, limitations, theories, etc. were identified, and each answer was justified with quotes or explanations based on the content of the summary.
 
 ### 📍 Secciones Identificadas del Paper
 - `Dataset Release and Maintenance`
