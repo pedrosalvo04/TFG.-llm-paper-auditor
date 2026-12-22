@@ -1,4 +1,3 @@
-import re
 import time
 import json
 import os
@@ -7,6 +6,8 @@ from backend.common.config import (
     EVALUATION_CONFIG,
     EVALUATION_MODEL_NAME
 )
+from backend.common.prompt_engine import get_basic_audit_prompt
+from backend.common.neurips_criteria import NEURIPS_CRITERIA_LITERAL
 from backend.common.logger import get_logger
 
 logger = get_logger(__name__)
@@ -29,101 +30,60 @@ class PaperAuditor:
             except TypeError:
                 status_callback(msg)
 
-    def _read_file(self, filepath):
-        try:
-            with open(filepath, 'r', encoding='utf-8') as f:
-                return f.read()
-        except Exception as e:
-            logger.error(f"Error leyendo archivo {filepath}: {e}")
-            return ""
+    def _build_criteria_literal_text(self, criteria_mode="neurips", criteria_text=None, custom_criteria=None):
+        """Construye el texto literal de criterios con la misma lógica que gemini-single-prompt (basic_skill.py)."""
+        criteria_literal_list = []
+        if criteria_mode == "free" and custom_criteria:
+            for item, desc in custom_criteria.items():
+                criteria_literal_list.append(f"CRITERION '{item}': {desc}")
+        elif criteria_mode == "free":
+            criteria_literal_list.append(criteria_text or "No se proporcionaron criterios.")
+        else:
+            all_items = [
+                'claims', 'limitations',
+                'theory_assumptions_proofs', 'experimental_result_reproducibility',
+                'open_access_data_code', 'experimental_setting_details',
+                'experiment_statistical_significance', 'experiments_compute_resource',
+                'code_of_ethics', 'broader_impacts',
+                'safeguards', 'licenses',
+                'assets', 'crowdsourcing_human_subjects',
+                'irb_approvals', 'declaration_llm_usage'
+            ]
+            for item in all_items:
+                if item in NEURIPS_CRITERIA_LITERAL:
+                    criteria_literal_list.append(NEURIPS_CRITERIA_LITERAL[item])
+
+                # Inyectar el texto completo del Código de Ética si corresponde
+                if item == "code_of_ethics":
+                    ethics_path = os.path.join(os.path.dirname(__file__), '..', '..', 'code of ethics.md')
+                    try:
+                        with open(ethics_path, 'r', encoding='utf-8') as f:
+                            ethics_text = f.read()
+                            criteria_literal_list.append("--- NEURIPS FULL CODE OF ETHICS ---\n" + ethics_text)
+                            logger.info("📜 Código de Ética completo añadido a las instrucciones.")
+                    except Exception as e:
+                        logger.warning(f"⚠️ No se pudo leer 'code of ethics.md': {e}")
+
+        return "\n\n".join(criteria_literal_list)
 
     def audit(self, paper_text, status_callback=None, criteria_mode="neurips", criteria_text=None):
         """
-        Analiza el paper usando una única llamada masiva al LLM con todo el contexto.
+        Analiza el paper usando el mismo prompt único (basic_audit.md) que la rama gemini-single-prompt.
         """
         caracteres = len(paper_text)
         self._log_status(f"🚀 Iniciando auditoría BASELINE (Single-Prompt). Tamaño: {caracteres} caracteres. Modo: {criteria_mode}", phase_index=0, status_callback=status_callback)
         start_time = time.time()
         
         try:
-            # 1. Cargar contexto
+            # 1. Construir prompt unificado (idéntico a gemini-single-prompt)
             self._log_status("📑 Fase Única: Analizando el paper en una sola llamada masiva al LLM...", phase_index=1, status_callback=status_callback)
-            
-            base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-            
-            if criteria_mode == "neurips":
-                neurips_criteria = self._read_file(os.path.join(base_dir, "criterios NeurIPS 2026.md"))
-                ethics_code = self._read_file(os.path.join(base_dir, "code of ethics.md"))
-            else:
-                neurips_criteria = criteria_text or "No se proporcionaron criterios."
-                ethics_code = "No aplica en modo libre."
 
-            prompt = f"""
-Eres un auditor experto, riguroso y objetivo de machine learning evaluando un paper científico.
-Debes evaluar el paper contra los criterios provistos y el código de ética.
+            criteria_literal_text = self._build_criteria_literal_text(
+                criteria_mode=criteria_mode,
+                criteria_text=criteria_text
+            )
+            prompt = get_basic_audit_prompt(paper_text, criteria_mode, criteria_literal_text)
 
-¡INSTRUCCIONES DE OBJETIVIDAD Y RIGOR!
-Tu objetivo es ser un evaluador justo pero estricto. Evita el sesgo de confirmación (asumir que un paper famoso cumple con todo), pero tampoco penalices injustificadamente.
-1. BASADO EN EVIDENCIA: Para responder "Yes", debes ser capaz de extraer una cita exacta ('evidence') del texto que demuestre el cumplimiento de forma inequívoca. Si la información no está o es muy ambigua, responde "No".
-2. BÚSQUEDA EXHAUSTIVA: Los papers son largos. No asumas que algo falta solo porque no esté en su propia sección dedicada. Busca en apéndices y a lo largo de todo el texto. Solo responde "No" si, tras evaluar todo el contenido, la información requerida está verdaderamente ausente.
-3. PRECISIÓN TÉCNICA: Para métricas, reproducibilidad e infraestructura, exige datos concretos (ej: enlaces reales a código, números exactos de GPUs/TPUs, hiperparámetros específicos). Menciones genéricas como "usamos muchas GPUs" no son suficientes y deben marcarse como "No".
-4. EQUILIBRIO: Penaliza las omisiones metodológicas reales ("No"), pero reconoce y premia el cumplimiento cuando los autores proporcionan la información explícitamente ("Yes").
-
-Devuelve tu análisis ÚNICAMENTE en formato JSON, asegurándote de usar las claves que se te indicarán al final del prompt.
-
-Nota: Para 'answer', utiliza obligatoriamente "Yes", "No", o "N/A".
-'is_no_justified' debe ser un booleano, true si la respuesta es No pero el autor lo ha justificado adecuadamente en el paper.
-'evidence' debe ser un fragmento de texto extraído directamente del paper que demuestre el cumplimiento de este ítem (o guion "-" si no hay evidencia directa).
-'justification' debe ser el razonamiento por el cual asignas esa respuesta (o la justificación dada por el autor en caso de responder 'No').
-
---- CRITERIOS A EVALUAR ---
-{neurips_criteria}
-
---- CÓDIGO DE ÉTICA ---
-{ethics_code}
-
---- PAPER A EVALUAR ---
-{paper_text}
-
---- RECORDATORIO FINAL Y ESTRUCTURA JSON REQUERIDA ---
-Tu tarea es auditar el paper anterior y responder **ÚNICAMENTE** con un objeto JSON válido que siga exactamente esta estructura (sin usar markdown, solo el JSON puro):
-{{
-  "claims": {{"answer": "Yes/No/N/A", "justification": "Razonamiento...", "evidence": "Cita del paper...", "is_no_justified": false}},
-  "limitations": {{"answer": "Yes/No/N/A", "justification": "...", "evidence": "...", "is_no_justified": false}},
-  "theory_assumptions_proofs": {{"answer": "Yes/No/N/A", "justification": "...", "evidence": "...", "is_no_justified": false}},
-  "experimental_result_reproducibility": {{"answer": "Yes/No/N/A", "justification": "...", "evidence": "...", "is_no_justified": false}},
-  "open_access_data_code": {{"answer": "Yes/No/N/A", "justification": "...", "evidence": "...", "is_no_justified": false}},
-  "experimental_setting_details": {{"answer": "Yes/No/N/A", "justification": "...", "evidence": "...", "is_no_justified": false}},
-  "experiment_statistical_significance": {{"answer": "Yes/No/N/A", "justification": "...", "evidence": "...", "is_no_justified": false}},
-  "experiments_compute_resource": {{"answer": "Yes/No/N/A", "justification": "...", "evidence": "...", "is_no_justified": false}},
-  "code_of_ethics": {{"answer": "Yes/No/N/A", "justification": "...", "evidence": "...", "is_no_justified": false}},
-  "broader_impacts": {{"answer": "Yes/No/N/A", "justification": "...", "evidence": "...", "is_no_justified": false}},
-  "safeguards": {{"answer": "Yes/No/N/A", "justification": "...", "evidence": "...", "is_no_justified": false}},
-  "licenses": {{"answer": "Yes/No/N/A", "justification": "...", "evidence": "...", "is_no_justified": false}},
-  "assets": {{"answer": "Yes/No/N/A", "justification": "...", "evidence": "...", "is_no_justified": false}},
-  "crowdsourcing_human_subjects": {{"answer": "Yes/No/N/A", "justification": "...", "evidence": "...", "is_no_justified": false}},
-  "irb_approvals": {{"answer": "Yes/No/N/A", "justification": "...", "evidence": "...", "is_no_justified": false}},
-  "declaration_llm_usage": {{"answer": "Yes/No/N/A", "justification": "...", "evidence": "...", "is_no_justified": false}},
-  "informacion_extraida": {{
-      "hyperparameters": "...",
-      "hardware": "...",
-      "architecture": "...",
-      "data": "...",
-      "code": "...",
-      "statistics": "...",
-      "baseline_comparison": "...",
-      "theory_and_proofs": "...",
-      "software_versions": "...",
-      "limitations_quality": "...",
-      "licenses_extraction": "...",
-      "broader_impacts_extraction": "...",
-      "llm_usage_extraction": "...",
-      "human_subjects_extraction": "...",
-      "thought_process": "Escribe aquí tu proceso de pensamiento general.",
-      "context_mapping": ["Seccion 1", "Seccion 2"]
-  }}
-}}
-"""
             # 2. Llamada LLM
             response = self.evaluation_llm.generate(prompt)
             
@@ -149,6 +109,20 @@ Tu tarea es auditar el paper anterior y responder **ÚNICAMENTE** con un objeto 
                 logger.error(f"Texto devuelto: {result_text[:500]}...")
                 return {"error": "El LLM no devolvió un JSON válido. Revisa los logs para más detalles."}
 
+            # Verificar si se devolvió info de extracción con paper no válido
+            extracted_info = final_result.get("extracted_info", {})
+            if isinstance(extracted_info, dict) and extracted_info.get("paper_type", "").startswith("INVALID"):
+                logger.warning(f"❌ Paper rechazado: {extracted_info.get('invalid_reason', 'Not ML/AI paper')}")
+                return {
+                    "error": "INVALID_PAPER_TYPE",
+                    "message": extracted_info.get("invalid_reason", "Este sistema solo evalúa papers de ML/AI"),
+                    "paper_type": extracted_info.get("paper_type", "Unknown")
+                }
+
+            # Mantener compatibilidad con el frontend/PDF de qwen2.5-single-prompt
+            if "informacion_extraida" not in final_result and isinstance(extracted_info, dict):
+                final_result["informacion_extraida"] = extracted_info
+
             execution_time = round(time.time() - start_time, 2)
             
             # Añadir las métricas que el frontend espera
@@ -164,4 +138,3 @@ Tu tarea es auditar el paper anterior y responder **ÚNICAMENTE** con un objeto 
             end_time = time.time()
             logger.error(f"❌ Error durante la auditoría tras {round(end_time - start_time, 2)}s: {str(e)}")
             return {"error": str(e)}
-
